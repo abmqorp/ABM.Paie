@@ -1,0 +1,101 @@
+﻿@using System.Timers
+@using Common.Components.Bases
+@using Common.Enumerations.Svg
+@using Common.Extensions
+@using Microsoft.AspNetCore.Components.Web
+@typeparam T
+@inherits BaseTemp
+@implements IDisposable
+
+<div class=@_builder.Add("common__carousel")>
+    @if (!_isDisabled)
+    {
+        <button type="button" class="left" label="Suivant" disabled=@(!HasLoop && Index == Min) @onclick=Previous>
+            <Icon Content=@SvgIcon.ArrowBackIosNew />
+        </button>
+    }
+    @for (Position = -1; Position < Batch - 1; Position++) @ChildContent(Templates.ElementAtOrDefault(GetIndex()))
+    @if (!_isDisabled)
+    {
+        <button type="button" class="right" aria-label="Suivant" disabled=@(!HasLoop && Index == Max) @onclick=Next>
+                <Icon Content=@SvgIcon.ArrowForwardIos />
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IEnumerable<T?> Templates { get; set; }
+    [Parameter, EditorRequired]
+    public RenderFragment<T?> ChildContent { get; set; }
+    [Parameter]
+    public TimeSpan? Interval { get; set; } = new(0, 0, 10);
+    [Parameter]
+    public int Batch { get; set; } = 1;
+    [Parameter]
+    public bool HasLoop { get; set; } = true;
+
+    private int Index { get; set; } = 0;
+    private int Position { get; set; } = 0;
+    private int Min => 0;
+    private int Max => _count - Batch;
+
+    private Timer? _timer;
+    private int _count;
+    private bool _isDisabled;
+
+    protected override void OnInitialized()
+    {
+        _count = Templates.Count();
+        _isDisabled = _count <= Batch;
+
+        if (_isDisabled) Batch = _count;
+
+        if (Templates.Any() && !_isDisabled && Interval.HasValue)
+        {
+            _timer = new(Interval.Value);
+            _timer.Elapsed += OnTimedEvent;
+            _timer.AutoReset = true;
+            _timer.Start();
+        }
+
+        base.OnInitialized();
+    }
+
+    private void OnTimedEvent(object? sender, ElapsedEventArgs _)
+    {
+        SetCurrent();
+        StateHasChanged();
+    }
+
+    private void Previous()
+    {
+        SetCurrent(false);
+        _timer?.Reset();
+    }
+
+    private void Next()
+    {
+        SetCurrent();
+        _timer?.Reset();
+    }
+
+    private void SetCurrent(bool isNext = true)
+    {
+        if (_count > 0)
+        {
+            Position = 0;
+            Index = GetIndex(isNext);
+        }
+    }
+
+    private int GetIndex(bool isNext = true)
+    {
+        return (Index + Position + (isNext ? 1 : _count - 1)) % _count;
+    }
+
+    public void Dispose()
+    {
+        _timer?.Dispose();
+    }
+}

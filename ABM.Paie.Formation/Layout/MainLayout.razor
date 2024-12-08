@@ -1,0 +1,153 @@
+﻿@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Enumerations.Svg
+@using Common.Models
+@using Common.Tools.Builders
+@inherits LayoutComponentBase
+@inject IConfiguration Configuration
+@inject IUriProvider UriProvider
+@inject NavigationManager NavigationManager
+
+@{
+    var accueil = UriProvider.Get(AbmUri.Accueil);
+    var linkedin = new OperationModel(UriProvider.Get(AbmUri.LinkedIn), new(Class: "white filled"));
+    var youtube = new OperationModel(UriProvider.Get(AbmUri.YouTube), new(Class: "white filled"));
+
+    var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, AbmUri.FormationsAbmPaie, AbmUri.FormationsAlassio, AbmUri.FormationsSilae]);
+    var actualites = GetMenu([AbmUri.Actualites]);
+    var headerAbmPaie = GetMenu([AbmUri.AbmPaie, AbmUri.Organigramme, AbmUri.Indicateurs, AbmUri.Valeurs, AbmUri.Qualiopi]);
+    var experience = GetMenu([AbmUri.Experience, AbmUri.Cv, AbmUri.ChiffresSilae, AbmUri.RefAssistance, AbmUri.RefHandicap, AbmUri.RefPrevention]);
+    var headerContact = GetMenu([AbmUri.Contact, AbmUri.Reserver, AbmUri.Coordonnees, AbmUri.PagesOfficielles], "filled");
+    var partenariats = GetMenu([AbmUri.Partenariats])
+        .Append(UriProvider.Get(AbmUri.Alassio).ToBase())
+        .Append(UriProvider.Get(AbmUri.Prismatik).ToBase())
+        .ToArray();
+
+    var headerMenus = new OperationModel[][] { formations, actualites, headerAbmPaie, experience, headerContact, partenariats };
+
+    var footerAbmPaie = new OperationModel[]
+    {
+        UriProvider.Get(AbmUri.AbmPaie),
+        UriProvider.Get(AbmUri.Organigramme),
+        UriProvider.Get(AbmUri.Indicateurs),
+        UriProvider.Get(AbmUri.Valeurs),
+        new(UriProvider.Get(AbmUri.Qualiopi), new(Class: "danger filled")),
+    };
+    var footerExperience = new OperationModel[]
+    {
+        UriProvider.Get(AbmUri.Experience),
+        UriProvider.Get(AbmUri.Cv),
+        UriProvider.Get(AbmUri.ChiffresSilae),
+        new(UriProvider.Get(AbmUri.RefAssistance), new(Class: "danger filled")),
+        new(UriProvider.Get(AbmUri.RefHandicap), new(Class: "danger filled")),
+        new(UriProvider.Get(AbmUri.RefPrevention), new(Class: "danger filled")),
+    };
+    var footerContact = new OperationModel[]
+    {
+        UriProvider.Get(AbmUri.Contact),
+        new(UriProvider.Get(AbmUri.RendezVous), new(SvgIcon.CalendarMonth, Class: "danger filled")),
+        UriProvider.Get(AbmMail.PaieFormation),
+    };
+}
+<div id="view">
+    @if (_showBanner)
+    {
+        <Image Class="banner" Model=UriProvider.Get(AbmImage.Banner) />
+    }
+    
+    <NavBar Menus=headerMenus>
+        <Operation Model=accueil />
+    </NavBar>
+    
+    @Body
+    
+    <div id="footer" class="wrap justify-center">
+        <div>
+            <div>
+                <DropDownMenu Operations=@(SetAsFooter([accueil.ToBase()])) />
+                <DropDownMenu Operations=SetAsFooter(formations) />
+            </div>
+            <div>
+                <DropDownMenu Operations=SetAsFooter(actualites) />
+                <DropDownMenu Operations=SetAsFooter(footerAbmPaie) />
+            </div>
+        </div>
+        <div>
+            <div>
+                <DropDownMenu Operations=SetAsFooter(footerExperience) />
+            </div>
+            <div>
+                <DropDownMenu Operations=SetAsFooter(footerContact)>
+                    <Paragraph> @* aria-label="contacter ABM Paie par téléphone (appel, sms, WhatsApp)"> *@
+                        <Icon Content=SvgIcon.Call />
+                        <Icon Content=SvgIcon.Sms />
+                        <Image Class="inline mx-1" Model=UriProvider.Get(AbmImage.WhatsAppGlyph) />
+                        +33 7 48 10 65 39
+                    </Paragraph>
+                    <span class="linkedin"><Operation Class=nameof(linkedin) Model=linkedin /></span>
+                    <span class="youtube mx-2"><Operation Class=nameof(youtube) Model=youtube /></span>
+                    
+                </DropDownMenu>
+            </div>
+        </div>
+    </div>
+    
+    <div id="version" class="primary float-right mx-3 my-2">
+        <Operation Model=@UriProvider.Get(AbmUri.Maj).ToBase(content: $"version : {Configuration["version"]}") />
+    </div>
+</div>
+
+<Common.Tools.Tips.Host />
+
+@code {
+    private string? _accueilUri;
+    private bool _showBanner;
+
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += LocationChanged;
+
+        _accueilUri = NavigationManager.ToAbsoluteUri(UriProvider.Get(AbmUri.Accueil).Location).AbsoluteUri;
+        _showBanner = NavigationManager.Uri == _accueilUri;
+        
+        base.OnInitialized();
+    }
+
+    private void LocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        var currentValue = _showBanner;
+        var newValue = args.Location == _accueilUri;
+
+        if (currentValue != newValue)
+        {
+            _showBanner = !_showBanner;
+            StateHasChanged();
+        }
+    }
+
+    private OperationModel[] GetMenu(IEnumerable<AbmUri> uris, string titleClass = "")
+    {
+        List<OperationModel> menus = [];
+
+        if (uris.Any()) menus.Add(new(UriProvider.Get(uris.First()), new(Class: new ClassBuilder(titleClass).Add("large"))));
+
+        foreach (var uri in uris.Skip(1)) menus.Add(UriProvider.Get(uri));
+
+        return menus.ToArray();
+    }
+
+    private OperationModel[] SetAsFooter(OperationModel[] menu)
+    {
+        var footerMenu = new List<OperationModel>();
+
+        if (menu.Any())
+        {
+            var title = menu[0];
+            footerMenu.Add(title with { Activator = title.Activator with { Class = "h2" } });
+            footerMenu.AddRange(menu[1..]);
+        }
+
+        return footerMenu.ToArray();
+    }
+}

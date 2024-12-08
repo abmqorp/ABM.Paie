@@ -1,0 +1,19 @@
+﻿@using Common.Models
+
+<nav class="common__nav" aria-label="Barre de navigation">
+    <ul>
+        <li>@ChildContent</li>
+        @foreach (var menu in Menus.Where(m => m.Any()))
+        {
+            <li><DropDownMenu Class="primary" Operations=@menu IsDropDown=true /></li>
+        }
+    </ul>
+</nav>
+
+@code {
+    [Parameter, EditorRequired]
+    public IEnumerable<IEnumerable<OperationModel>> Menus { get; set; }
+    
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,253 @@
+﻿@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Features.Sponsors
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Extensions
+@using Common.Tools.Css
+@using Model = TrainingModel
+@inject IUriProvider UriProvider
+
+<div class="training__card">
+    <Card>
+        <Title><span class="training__card__title">@Model.Title</span></Title>
+        <Description>
+            @if (Model.Sponsor is SponsorModel sponsor)
+            {
+                <SponsorComponent Class="mb-2" Model=sponsor />
+            }
+        </Description>
+        <Action><Operation Model=@(new(new(Content: "visualiser le programme"), new(Class: "primary"), () => _modalOpen = true)) /></Action>
+    </Card>
+</div>
+
+<Common.Tools.Modal @bind-IsOpen="_modalOpen" Title=@($"Programme de la formation {Model.Title}")>
+    <Header>
+        <div class="training__template__header row">
+            <h2>Programme</h2>
+            <Image Model=@UriProvider.Get(AbmImage.LogoThin) />
+        </div>
+    </Header>
+    <Banner>
+        <div class="training__template__banner full-center column">
+            <h3>@Model.Title</h3>
+        </div>
+    </Banner>
+    <BannerDescription>
+        <div class="training__template__banner full-center column">
+            <Paragraph>Formation @String.Join(' ', TrainingDifficultyString, Model.Subtitle)</Paragraph>
+
+            @if (Model.Description is string description)
+            {
+                <Paragraph>@description</Paragraph>
+            }
+        </div>
+    </BannerDescription>
+    <ChildContent>
+        <div class="flex-center column">
+            <div class="training__template__summary full-center column">
+                <p class="description">Format : <span class="bold">@TrainingTypeString</span></p>
+                @if (Model.Type is TrainingType.SelfTraining)
+                {
+                    <p>Modules numériques (standard SCORM) sur la plateforme d’apprentissage Moodle</p>
+                    <p>+ Une classe virtuelle synchrone avec le formateur</p>
+                }
+                <p class="description">Durée : <span class="bold">@Model.DurationInHours.Agree("heure")</span></p>
+                @if (Model.AccessTimeInWeeks is double accessTime)
+                {
+                    <p class="description">Délai d’accès : <span class="bold">@accessTime.Agree("semaine")</span></p>
+                }
+
+                @if (Model.Pricing is (string price, IEnumerable<CssString> details))
+                {
+                    <p class="description bold">Tarif : @price</p>
+                    @foreach (CssString detail in details)
+                    {
+                        <p class=@detail.CssBuilder>@detail</p>
+                    }
+                }
+                else
+                {
+                    <p class="description bold">Tarif sur devis</p>
+                }
+            </div>
+
+            <h3>Profil des apprenants</h3>
+            <Paragraph><span class="bold">Public :</span> @Model.LearnerProfile</Paragraph>
+            <Paragraph><span class="bold">Prérequis :</span> @Model.LearnerPrerequisite</Paragraph>
+
+            <h3>@Model.Objectives.Count.MakeAgree(["Objectif", "pédagogique"])</h3>
+            <ul>
+                @foreach (var objective in Model.Objectives)
+                {
+                    <li>@objective</li>
+                }
+            </ul>
+                
+            <div class="training__template__summary full-center column">
+                <h3>Équipe pédagogique</h3>
+                <p class="description bold">Formatrice : Marine MARQUIS</p>
+                <p class="small">
+                    Expérience métier depuis 2016 comme formatrice, ingénieure pédagogique, chef de projet, responsable d’un service formation et gestionnaire de paie.
+                </p>
+                <p class="description small italic bold">Diplômes : Université Paris Nanterre</p>
+                <p class="small italic"><span class="bold">DU FIPA</span> « Les Fondamentaux de l’Ingénierie Pédagogique pour Adultes (bac +4)</p>
+                <p class="small italic"><span class="bold">DU CAFEL</span> « Chef de projet, Apprentissage et Formation en ligne (bac +4)</p>
+            </div>
+
+            <h3>Programme de formation</h3>
+            <div class="training__template__parts">
+                @{
+                    var index = 1;
+                    var showIndex = Model.Parts.Count() > 1;
+                    foreach (var part in Model.Parts)
+                    {
+                        var partTitle = (showIndex ? $"Partie {index++} : " : "") + part.Title;
+                        <h5>@partTitle</h5>
+
+                        @foreach (var description in part.Descriptions)
+                        {
+                            <Paragraph>@description</Paragraph>
+                        }
+
+                        @if (part.Objectives.Any())
+                        {
+                            if (!part.HasOneList)
+                            {
+                                <h6>@part.Objectives.Count.MakeAgree(["Objectif", "spécifique"])</h6>
+                            }
+
+                            <ul>
+                                @foreach (var item in part.Objectives)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                        }
+
+                        @if (part.FollowUp.Any())
+                        {
+                            if (!part.HasOneList)
+                            {
+                                <h6>Suivi de l’exécution</h6>
+                            }
+
+                            <ul>
+                                @foreach (var item in part.FollowUp)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                        }
+
+                        @if (part.HasZeroLists)
+                        {
+                            <h6>En cours de réalisation</h6>
+                        }
+                    }
+                }
+            </div>
+
+            <h3>Suivi de l’exécution et évaluation des résultats</h3>
+            <ul>
+                @foreach (var followUp in Model.FollowUp)
+                {
+                    <li>@followUp</li>
+                }
+            </ul>
+
+            <h3>Ressources techniques et pédagogiques</h3>
+            <ul>
+                @foreach (var resource in Model.Resources)
+                {
+                    <li>@resource</li>
+                }
+            </ul>
+            <div class="full-center column mt-2">
+                @if (Model.Type is TrainingType.SelfTraining)
+                {
+                    <p class="small italic">Ressources accessibles depuis la plateforme d’apprentissage Moodle</p>
+                    <p class="small italic">
+                        Microsoft Teams est une ressource utilisée par le formateur pour le bon fonctionnement de la formation ;
+                        aucune licence n’est mise à disposition.
+                    </p>
+                }
+                else
+                {
+                    <p class="small italic">
+                        Microsoft Teams et My Silae sont des ressources utilisées par le formateur pour le bon fonctionnement de la formation ;
+                        aucune licence n’est mise à disposition.
+                    </p>
+                }
+            </div>
+            <div class="full-center column mt-3">
+                <Paragraph Class="bold">Pour toutes demandes concernant une assistance technique et pédagogique, merci de contacter :</Paragraph>
+                <Operation Model=UriProvider.Get(AbmMail.Assistance) Class="primary" />
+            </div>
+
+            <h3>Indicateurs</h3>
+            <ul>
+                <li>Taux de satisfaction des apprenants</li>
+                <li>Nombre d’apprenants</li>
+                <li>Taux d’abandon</li>
+            </ul>
+
+            <div class="training__template__summary full-center column">
+                <h3>Accessibilité handicap</h3>
+                <Paragraph Class="bold">ABM Paie s’engage dans l’accessibilité à la formation pour tous.</Paragraph>
+                <Paragraph>
+                    Je suis à votre écoute pour échanger ensemble pour convenir des modalités à mettre
+                    en œuvre pour réaliser la formation dans les meilleures conditions possibles.
+                </Paragraph>
+                <Paragraph>Contactez-moi à l’adresse :</Paragraph>
+                <Operation Model=UriProvider.Get(AbmMail.RefHandicap) Class="primary" />
+
+                <h3>Prévention</h3>
+                <Paragraph Class="bold">Lutte contre les violences de tout ordre (harcèlement, discrimination, autres).</Paragraph>
+                <Paragraph>N’hésitez pas à prendre contact avec le référent prévention à l’adresse :</Paragraph>
+                <Operation Model=UriProvider.Get(AbmMail.RefPrevention) Class="primary" />
+
+                <h3>Droit à la déconnexion</h3>
+                <Paragraph>
+                    Le respect du temps de repos et de congé, ainsi que le respect de la vie privée et familiale restent une obligation 
+                    qui s’inscrit dans la prévention des risques psychosociaux des travailleurs. 
+                    C’est une obligation de l’employeur d’assurer la sécurité de ses salariés comme l’indique le droit à la déconnexion :
+                </Paragraph>
+                <Operation Model=UriProvider.Get(AbmUri.Deconnexion) />
+            </div>
+        </div>
+    </ChildContent>
+    <Footer>
+        <div class="full-center stretch-width">
+            <p>
+                <span class="bold">ABMq</span> &mdash; 339 Avenue du Mas des Platanes 13122 VENTABREN / <span class="bold">Numéro SIRET</span> :  933155970 00017
+                <br />
+                <span class="bold">Enregistré sous le 93132355313.</span> <span class="bold">Cet enregistrement ne vaut pas agrément de l’État.</span>
+            </p>
+        </div>
+    </Footer>
+</Common.Tools.Modal>
+
+@code {
+    [Parameter, EditorRequired]
+    public Model Model { get; set; }
+
+    private string TrainingTypeString => Model.Type switch
+    {
+        TrainingType.SelfTraining => "Formation Ouverte et à Distance (FOAD)",
+        TrainingType.OnSite => "Présentiel",
+        TrainingType.Remote => "Distanciel (synchrone)",
+        TrainingType.OnSiteOrRemote => "Présentiel ou Distanciel (synchrone)",
+        _ => throw new NotSupportedException()
+
+    };
+    private string TrainingDifficultyString => Model.Difficulty switch
+    {
+        TrainingDifficulty.Initial => "initiale",
+        TrainingDifficulty.Intermediary => "intermédiaire",
+        TrainingDifficulty.Advanced => "perfectionnement",
+        _ => throw new NotSupportedException()
+
+    };
+
+    private bool _modalOpen;
+}

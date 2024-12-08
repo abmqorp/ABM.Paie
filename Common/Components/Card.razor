@@ -1,0 +1,33 @@
+﻿@using Common.Components.Bases
+@inherits BaseTemp
+
+@{
+    _ = _builder.Add("common__card");
+
+    if (Title is null) _ = _builder.Add("top");
+    
+    if (Description is null && Action is null) _ = _builder.Add("bottom");
+}
+
+<div class=@_builder>
+    @Title
+    @if (Illustration is not null)
+    {
+        <div>
+            @Illustration
+        </div>
+    }
+    @Description
+    @Action
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment? Title { get; set; }
+    [Parameter]
+    public RenderFragment? Illustration { get; set; }
+    [Parameter]
+    public RenderFragment? Description { get; set; }
+    [Parameter]
+    public RenderFragment? Action { get; set; }
+}

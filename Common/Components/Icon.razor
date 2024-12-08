@@ -1,0 +1,16 @@
+﻿@using Common.Components.Bases
+@using Common.Enumerations.Svg
+@using Common.ExtensionsTemp
+@inherits BaseTemp
+
+@if (Content is SvgIcon svg)
+{
+    <svg class=@_builder.Add("common__icon") xmlns="http://www.w3.org/2000/svg" viewBox=@(svg.ViewBox ?? "0 -960 960 960")>
+        <path d=@svg.Path />
+    </svg>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public SvgIcon? Content { get; set; }
+}

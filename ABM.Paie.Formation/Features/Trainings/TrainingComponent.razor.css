@@ -1,0 +1,114 @@
+.training__template__header {
+  justify-content: space-between;
+  width: stretch;
+
+  & .common__image {
+    height: 7rem;
+    width: 7rem;
+  }
+}
+
+.training__template__banner {
+  padding: 1rem;
+  box-shadow: 0 0.125rem 0.25rem 0.125rem var(--primary);
+
+  & > .common__paragraph {
+    color: var(--white);
+    background: var(--primary);
+  }
+
+  & h3 {
+    font-size: 2rem;
+    margin: 0;
+  }
+
+  .common__modal__banner__description > & {
+    padding-top: 0;
+  }
+}
+
+  .training__template__banner, .training__template__banner > h3 {
+    color: var(--white);
+    background: var(--primary);
+  }
+
+.training__template__banner {
+}
+
+.training__template__summary {
+  .description {
+    margin-block: .5rem;
+    color: var(--primary-dark);
+  }
+
+  p:not(.description):has(+ .description) {
+    margin-bottom: .5rem;
+  }
+}
+
+h3 {
+  font-family: "Kaushan Script Regular";
+  font-weight: 100;
+  margin: 2.25rem 0 .5rem 0;
+  font-size: 1.75rem;
+}
+
+h5 {
+  font-size: 1rem;
+  margin-bottom: .5rem;
+}
+
+h6 {
+  font-variant: small-caps;
+  color: var(--primary-dark);
+  font-size: .8rem;
+  margin-top: 1rem;
+  margin-bottom: .5rem;
+}
+
+.training__template__parts, ul {
+  justify-content: start;
+  width: stretch;
+}
+
+  .training__template__parts {
+    & .common__paragraph {
+      --filled--color: var(--gray-light);
+      background: var(--filled--color);
+      padding: 0.5rem;
+      margin-bottom: 0 !important;
+    }
+  }
+
+ul {
+  padding: 0 0.5rem;
+}
+
+li {
+  padding: 0.25rem 1.5rem;
+  background: url("/logos/abm-paie/abm-paie_bold.svg") no-repeat left 0.375rem / 1rem;
+}
+
+.training__card:has(+ .training__card) {
+  margin-bottom: 1.5rem;
+  margin-inline: 0.5rem;
+}
+
+.training__card {
+  & .common__card {
+    max-width: 32rem;
+    min-width: 24rem;
+    width: stretch;
+  }
+}
+
+.training__card {
+  & .abm__sponsor {
+    width: stretch;
+  }
+}
+
+.training__card__title {
+  font: bold 2rem 'Cabin Sketch Regular';
+  padding: 0.5rem;
+}

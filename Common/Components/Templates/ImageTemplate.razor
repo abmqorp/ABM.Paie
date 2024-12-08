@@ -1,0 +1,29 @@
+﻿@using System.Globalization
+@using Common.Components.Bases
+@using Common.Enumerations
+@inherits BaseTemp
+
+@{
+    var style = Scale is double scale
+        ? Property switch
+        {
+            SizeProperty.Width => $"width: {scale.ToString(CultureInfo.InvariantCulture)}rem;",
+            SizeProperty.Height => $"height: {scale.ToString(CultureInfo.InvariantCulture)}rem;",
+            SizeProperty.Scale => $"width: {(scale * 100).ToString(CultureInfo.InvariantCulture)}%;",
+            _ => null
+        }
+        : null;
+}
+
+<img class=@_builder.Add("common__image") src=@Source aria-label=@Label style=@style />
+
+@code {
+    [Parameter, EditorRequired]
+    public string Source { get; set; }
+    [Parameter, EditorRequired]
+    public string Label { get; set; }
+    [Parameter, EditorRequired]
+    public double? Scale { get; set; }
+    [Parameter, EditorRequired]
+    public SizeProperty Property { get; set; }
+}

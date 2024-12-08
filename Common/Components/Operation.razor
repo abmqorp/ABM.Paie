@@ -1,0 +1,42 @@
+﻿@using Common.Components.Bases
+@using Common.Components.Templates
+@using Common.Enumerations.Svg
+@using Common.Models
+@inherits BaseTemp
+
+@if (Model.Uri.IsExternal) Model.Activator.EndIcon = SvgIcon.OpenInNew;
+
+<OperationTemplate Class=@_builder.Add(Model.Activator.Class) Model=Model.Uri Action=Model.Action>
+    @if (ChildContent is not null)
+    {
+        @ChildContent
+    }
+    else
+    {
+        if (Model.Uri.Image is ImageModel image)
+        {
+            <Activator Model=Model.Activator>
+                <Image Class="inline" Model=image />
+            </Activator>
+        }
+        else
+        {
+            if (Description is string description && !string.IsNullOrWhiteSpace(description))
+            {
+                <span>@description</span>
+            }
+            <Activator Model=Model.Activator>
+                @Model.Uri.Content
+            </Activator>
+        }
+    }
+</OperationTemplate>
+
+    @code {
+    [Parameter, EditorRequired]
+    public OperationModel Model { get; set; }
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+    [Parameter]
+    public string? Description { get; set; }
+}

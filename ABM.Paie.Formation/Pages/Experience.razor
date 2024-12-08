@@ -1,0 +1,356 @@
+﻿@page "/experience"
+@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Components.Charts
+@using Common.Enumerations
+@using Common.Enumerations.Svg
+@using Common.ExtensionsTemp
+@using Common.Models
+@using Common.Models.Charts
+@using Common.Models.General
+@inject IUriProvider UriProvider
+
+<Section Model=UriProvider.Get(AbmUri.Experience) />
+
+<Section Model=UriProvider.Get(AbmUri.ChiffresSilae) Level=SectionLevel.H2 />
+
+<Paragraph>
+    Le nom et la description de ces formations sont indiqués de façon très globale, pour donner une idée du contenu. 
+    Il ne s’agit en aucun cas des termes officiels actuels, ou alors de façon involontaire. 
+    Les chiffres ont été calculés à la baisse sur la base de mon calendrier personnel et non sur la base de chiffres officiels.
+</Paragraph>
+
+<h3>La formation « Initiale »</h3>
+
+<Paragraph>
+    J’ai réalisé plus de <b>2 200 heures de formation « Initiale »</b> en tant que formatrice en clientèle pour la société Silae. 
+    De 2016 à 2020, j’ai traversé la France métropolitaine avec plus de 80% de formation en présentiel.
+</Paragraph>
+
+<div class="wrap justify-evenly">
+    <Chart Model=@(new PieChartModel(
+        [new("Initiale", 2287, Color: Color.Primary), new("Perfectionnement", 1059, Color: Color.Gray)],
+        new("Proportion d’heures de formation « Initiale » et d’heures de formation « Perfectionnement » sur un total de plus de 3 300 heures de formation.",
+            Position.Bottom))) />
+
+    <Chart Model=@(new PieChartModel(
+        [new("Présentiel", 1879, Color: Color.Primary), new("Distanciel", 408, Color: Color.Gray)],
+        new("Proportion d’heures de formation réalisées en présentiel et à distance sur un total de plus de 2 200 heures de formation « Initiale ».",
+            Position.Bottom))) />
+</div>
+
+<h3>Mes déplacements</h3>
+
+<Paragraph>
+    « Initiale » ou « Perfectionnement », j’ai principalement formé dans les régions PACA, Île-de-France, Pays-de-la-Loire et Bretagne.
+</Paragraph>
+
+@{
+    var reference = new Reference(UriProvider.Get(AbmUri.OpenStreetMap), UriProvider.Get(AbmUri.OpenDataCommonsODbL));
+    var viewBox = "382 -5 105 105";
+    var hour = " h";
+
+    IEnumerable<BubbleChartDetailModel> regions = [
+        new(Region.AuvergneRhoneAlpes.Description, 10, new(452, 58)),
+        new(Region.Normandie.Description, 18, new(421, 23)),
+        new(Region.Corse.Description, 20, new(482, 90)),
+        new(Region.GrandEst.Description, 72, new(460, 26)),
+        new(Region.HautsDeFrance.Description, 158, new(438, 12)),
+        new(Region.NouvelleAquitaine.Description, 208, new(420, 62)),
+        new(Region.Bretagne.Description, 234, new(401, 31)),
+        new(Region.Occitanie.Description, 336, new(435, 76)),
+        new(Region.IleDeFrance.Description, 348, new(437, 26)),
+        new(Region.PaysDeLaLoire.Description, 421, new(414, 38)),
+        new(Region.ProvenceAlpesCoteDAzur.Description, 702, new(462, 76)),
+    ];
+
+    IEnumerable<BubbleChartDetailModel> departments = [
+        new(Department.Sarthe.Description, 2, new(421, 33)),
+        new(Department.Moselle.Description, 2, new(465, 22)),
+        new(Department.Aveyron.Description, 2, new(438, 70)),
+        new(Department.Drome.Description, 4, new(455, 66)),
+        new(Department.Aude.Description, 4, new(436, 81)),
+        new(Department.Dordogne.Description, 5, new(424, 62)),
+        new(Department.Correze.Description, 5, new(432, 60)),
+        new(Department.Mayenne.Description, 5, new(416, 32)),
+        new(Department.ValDOise.Description, 5, new(434, 22)),
+        new(Department.TarnEtGaronne.Description, 5, new(428, 72)),
+        new(Department.Lot.Description, 5, new(431, 66)),
+        new(Department.SeineMaritime.Description, 7, new(426, 16)),
+        new(Department.SeineSaintDenis.Description, 7, new(437, 24)),
+        new(Department.HautesAlpes.Description, 7, new(463, 66)),
+        new(Department.PasDeCalais.Description, 7, new(434, 7)),
+        new(Department.Gard.Description, 8, new(449, 72)),
+        new(Department.CorseDuSud.Description, 8, new(481, 92)),
+        new(Department.CharenteMaritime.Description, 9, new(414, 55)),
+        new(Department.Morbihan.Description, 12, new(401, 35)),
+        new(Department.BasRhin.Description, 12, new(471, 26)),
+        new(Department.PyreneesAtlantiques.Description, 13, new(413, 79)),
+        new(Department.MeurtheEtMoselle.Description, 14, new(462, 26)),
+        new(Department.HautesPyrenees.Description, 19, new(421, 82)),
+        new(Department.Vaucluse.Description, 21, new(456, 73)),
+        new(Department.DeuxSevres.Description, 21, new(418, 48)),
+        new(Department.CotesDArmor.Description, 21, new(400, 29)),
+        new(Department.Vendee.Description, 21, new(412, 47)),
+        new(Department.Finistere.Description, 24, new(391, 31)),
+        new(Department.Gironde.Description, 28, new(416, 63)),
+        new(Department.IlleEtVilaine.Description, 36, new(409, 31)),
+        new(Department.HauteGaronne.Description, 38, new(429, 77)),
+        new(Department.AlpesMaritimes.Description, 49, new(469, 73)),
+        new(Department.Var.Description, 49, new(463, 78)),
+        new(Department.Herault.Description, 52, new(444, 76)),
+        new(Department.Nord.Description, 55, new(441, 7)),
+        new(Department.MaineEtLoire.Description, 57, new(416, 39)),
+        new(Department.LoireAtlantique.Description, 81, new(409, 40)),
+        new(Department.Paris.Description, 126, new(436, 25)),
+        new(Department.BouchesDuRhone.Description, 152, new(455, 77)),
+    ];
+}
+
+<div class="wrap justify-evenly">
+    <Chart Reference=reference Model=@(new BubbleChartModel(
+        regions,
+        new("Proportion de formations réalisées selon les régions de France métropolitaine sur un total de plus de 3 300 heures de formation."),
+        Enum.GetValues<Region>()
+            .Where(r => (int)r > 6)
+            .Select(r => new Common.Models.Svg.Path(r.Path, new(Color.Gray, Contour: Color.GrayDark))),
+        viewBox,
+        unit: hour,
+        transform: d => Math.Log(d / 6) * 2)) />
+
+    <Chart Reference=reference Model=@(new BubbleChartModel(
+        departments,
+        new("Proportion de formations réalisées selon les départements de France métropolitaine sur un total de plus de 3 300 heures de formation."),
+        Enum.GetValues<Department>()
+            .Where(r => (int)r < 971)
+            .Select(r => new Common.Models.Svg.Path(r.Path, new(Color.Gray, Contour: Color.GrayDark))),
+        viewBox,
+        unit: hour,
+        transform: d => Math.Log((1 + d) / 1.5) * 1.5)) />
+</div>
+
+<Paragraph>
+    Je n’ai malheureusement jamais eu la chance de rencontrer nos clients ultra-marins sur les régions et départements d’outre-mer.
+</Paragraph>
+
+<h3>La formation « Collective »</h3>
+
+<Paragraph>
+    Cette géographie s’explique facilement par la présence des formateurs sur trois sites : Paris, Lyon et Aix-en-Provence.
+    Je n’ai ainsi jamais réalisé de formation « Collective » sur la ville lyonnaise.
+    Sur l’ensemble des formations « Intiale » et « Perfectionnement » que j’ai réalisées,
+    moins de 20% d’entre elles étaient des formations inter (« Collective »), à Aix-en-Provence principalement, Paris, Toulouse, Lille et Bordeaux.
+</Paragraph>
+
+<div class="wrap justify-evenly">
+    <Chart Model=@(new PieChartModel(
+        [new("Intra", 1573, Color: Color.Primary), new("Inter", 306, Color: Color.Gray)],
+        new("Proportion d’heures de formations en présentiel intra « Clients » et inter « Collective » sur un total de 1 760 heures de formation « Collective ».",
+            Position.Bottom))) />
+
+    <Chart Model=@(new PieChartModel(
+        [
+            new("Aix-en-Provence", 126, Color: Color.Primary),
+            new("Bordeaux", 18, Color: Color.GrayDark),
+            new("Lille", 36, Color: Color.GrayLight),
+            new("Paris", 54, Color: Color.PrimaryDark),
+            new("Toulouse", 72, Color: Color.Gray)
+        ],
+        new("Répartition des heures de formation inter « Collective » selon 5 villes de France.", Position.Bottom))) />
+</div>
+
+<h3>La formation « Perfectionnement »</h3>
+
+<Paragraph>
+    Les formations « Perfectionnement » représentaient toutes les formations en dehors des formations « Initiale » et « Code ». 
+    Les thèmes étaient définis selon le catalogue de formation ou bien « À la carte » selon les besoins des clients, formations pouvant se rapprocher du consulting. 
+    Ces formations « À la carte » prenaient souvent la forme d’une liste de questions des apprenants. 
+    Ma conviction reste de dispenser des connaissances et une méthodologie, 
+    c’est pourquoi mon rôle au travers de ces journées « À la carte » était de faire ressortir un fil conducteur tout au long de la journée 
+    afin de transmettre un savoir cohérent, fluide et progressif pour que les apprenants trouvent d’eux-mêmes la solution aux différentes problématiques.
+</Paragraph>
+
+<div class="wrap justify-evenly">
+    <Chart Model=@(new PieChartModel(
+        [new("À la carte", 697, Color: Color.Primary), new("Thématique définie", 362, Color: Color.Gray)],
+        new("Proportion d’heures de formation « Thématique définie » et « À la carte » sur un total de 1 100 heures de formation « Perfectionnement ».",
+            Position.Bottom))) />
+
+    <Chart Model=@(new PieChartModel(
+        [new("Présentiel", 1879, Color: Color.Primary), new("Distanciel", 408, Color: Color.Gray)],
+        new("Proportion d’heures de formation réalisées en présentiel et à distance sur un total de 700 heures de formation « À la carte ».",
+            Position.Bottom))) />
+</div>
+
+<h3>La formation « Thématique Définie » en distanciel</h3>
+
+<Paragraph>
+    Progressivement, les formations « Thématique Définie » en distanciel sur des formats de 2, 3 ou 4 heures
+    sont arrivées pour travailler plus en profondeur une thématique, principalement au format inter.
+</Paragraph>
+
+<Paragraph>
+    À l’exception des formations portant sur le code que j’ai dispensées lorsque j’étais responsable du service formation, 
+    les autres formations ont été dispensées lorsque j’étais formatrice en clientèle.
+</Paragraph>
+
+@{
+    IEnumerable<ChartDetailModel> bars = [
+        new("DOM",
+            47,
+            "<b>La formation « DOM » :</b><br />La formation DOM était une formation libre totalement adaptée aux besoins spécifiques et à la situation géographique."),
+        new("DSN",
+            60,
+            "<b>La formation « DSN » :</b><br />La formation DSN pouvait prendre plusieurs formes.<ul class=\"disc\">"
+            + "<li>Révision du paramétrage des cotisations et des organismes pour un approfondissement complet de la maîtrise du paramétrage des FPOC "
+            + "(Feuilles de Paramétrage des Organismes Complémentaires).</li>"
+            + "<li>Description des différents points de paramétrage dans le logiciel de paie pour une DSN juste.</li>"
+            + "<li>Étude des différentes situations pour comprendre les régularisations adaptées.</li></ul>"),
+        new("RC",
+            62,
+            "<b>La formation « RC » :</b><br />La formation Relation Client listait les paramétrages à réaliser pour permettre aux clients d’interargir dans l’interface."),
+        new("EC",
+            32,
+            "<b>La formation « EC » :</b><br />La formation Écriture Comptable permettait d’apprendre comment paramétrer ses opérations diverses de paie "
+            + "dans le logiciel de paie avec pour finalité l’export du fichier séquenciel à destination du logiciel de comptabilité."),
+        new("ABH",
+            38,
+            "<b>La formation « ABH » :</b><br />La formation Absence en Heures Mensualisées permettait d’appréhender toutes les méthodes proposées "
+            + "par le logiciel de paie pour calculer les absences des salariés exclusivement en heures mensualisées."),
+        new("ADM",
+            32,
+            "<b>La formation « ADM » :</b><br />La formation Administrateur donnait les paramétrages clés du responsable administrateur."),
+        new("LP",
+            6,
+            "<b>La formation « LP » :</b><br />La formation Libellé Profil était exclusivement concentrée sur le module de création de primes de façon pérenne."),
+        new("CC",
+            10,
+            "<b>Les formations « Code » : « CC », « CP1 », « CP2 », « CP3 »</b><br />"
+            + "Les formations Code avaient pour objectif d’initier les apprenants aux langages spécifiques du logiciel de paie."),
+        new("CP1",
+            12,
+            "<b>Les formations « Code » : « CC », « CP1 », « CP2 », « CP3 »</b><br />"
+            + "Les formations Code avaient pour objectif d’initier les apprenants aux langages spécifiques du logiciel de paie."),
+        new("CP2",
+            10,
+            "<b>Les formations « Code » : « CC », « CP1 », « CP2 », « CP3 »</b><br />"
+            + "Les formations Code avaient pour objectif d’initier les apprenants aux langages spécifiques du logiciel de paie."),
+        new("CP3",
+            12,
+            "<b>Les formations « Code » : « CC », « CP1 », « CP2 », « CP3 »</b><br />"
+            + "Les formations Code avaient pour objectif d’initier les apprenants aux langages spécifiques du logiciel de paie."),
+        new("EH",
+            41,
+            "<b>La formation « EH » :</b><br />La formation Édition Historique était une formation sur le langage spécifique du logiciel de paie "
+            + "permettant d’extraire des tableaux de données salariées.")
+    ];
+}
+
+<Chart Class="my-5" Model=@(new BarChartModel(
+    bars,
+    [0, 20, 40, 60],
+    new("Nombre d’heures de formation « Thématique Définie » en distanciel par thématique."),
+    new(Color.Gray, Color.Primary),
+    description: $"<span class=\"italic danger\">Sélectionnez une formation sur le graphique pour voir sa description.</span>",
+    unit: hour)) />
+
+
+
+<Section Model=UriProvider.Get(AbmUri.RefAssistance) Level=SectionLevel.H2 />
+
+<Paragraph>
+    Pour toutes demandes relatives à une assistance technique et/ou pédagogique, je suis à votre écoute à l’adresse :
+</Paragraph>
+<Operation Class="my-1 primary" Model=UriProvider.Get(AbmMail.Assistance) />
+
+@{
+    var diplomes = new List<UriModel>([
+        UriProvider.Get(AbmUri.Ipfa2027),
+        UriProvider.Get(AbmUri.Fipa2026),
+        UriProvider.Get(AbmUri.FipaAttestation),
+        UriProvider.Get(AbmUri.Cafel2025),
+        UriProvider.Get(AbmUri.CafelAttestation),
+    ]);
+
+    IEnumerable<TabModel> assistancePanels = [
+        new(
+            new UriModel("#assistance-diplomes", "Visualiser les programmes et attestations de fin de formation des diplômes suivis"),
+@<ul class="grow mx-2">
+@foreach (var diplome in diplomes) {
+<li><Operation Model=diplome /></li>
+}
+</ul>
+        ),
+    ];
+}
+
+<PanelSet Class="grow mt-3" Templates=assistancePanels />
+
+
+
+<Section Model=UriProvider.Get(AbmUri.RefHandicap) Level=SectionLevel.H2 />
+
+<Paragraph>
+    Pour toutes demandes relatives à un handicap, je suis à votre écoute à l’adresse :
+</Paragraph>
+<Operation Class="my-1 primary" Model=UriProvider.Get(AbmMail.RefHandicap) />
+
+@{
+    var sensibilisationActions = new List<UriModel>([
+        UriProvider.Get(AbmUri.HandicapAttestationSensibilisation),
+        UriProvider.Get(AbmUri.HandicapDevenirReferent),
+        UriProvider.Get(AbmUri.HandicapTroublesCognitifs),
+        UriProvider.Get(AbmUri.HandicapRencontresRhfPaca),
+    ]);
+    
+    var professionnalisationActions = new List<UriModel>([
+        UriProvider.Get(AbmUri.HandicapSanteMentale),
+        UriProvider.Get(AbmUri.HandicapActivateurDialogueSocial),
+        UriProvider.Get(AbmUri.HandicapAideAst),
+        UriProvider.Get(AbmUri.HandicapAideStationAssise),
+        UriProvider.Get(AbmUri.HandicapConceptionUniverselle),
+    ]);
+
+    IEnumerable<TabModel> handicapPanels = [
+        new(
+            new UriModel("#handicap-actions-sensibilisation", "Visualiser mes attestations de suivis aux actions d’information et de sensibilisation"),
+@<ul class="grow mx-2">
+@foreach (var sensibilisationAction in sensibilisationActions) { <li><Operation Model=sensibilisationAction /></li> }
+</ul>
+        ),
+        new(
+            new UriModel("#handicap-actions-professionnalisation", "Visualiser mes attestations de présence aux actions de professionnalisation"),
+@<ul>
+@foreach (var professionnalisationAction in professionnalisationActions) { <li><Operation Model=professionnalisationAction /></li> }
+</ul>
+        ),
+    ];
+}
+
+<PanelSet Class="grow mt-3" Templates=handicapPanels />
+
+
+
+<Section Model=UriProvider.Get(AbmUri.RefPrevention) />
+
+<Paragraph class="bold">
+    Lutte contre les violences de tout ordre (harcèlement, discrimination, autres).
+</Paragraph>
+
+<Paragraph>
+    N’hésitez pas à prendre contact avec le référent prévention à l’adresse :
+</Paragraph>
+<Operation Class="my-1 primary" Model=UriProvider.Get(AbmMail.RefPrevention) />
+
+<h3>Droit à la déconnexion</h3>
+
+<Paragraph>
+    Le respect du temps de repos et de congé, ainsi que le respect de la vie privée et familiale restent une obligation
+    qui s’inscrit dans la prévention des risques psychosociaux des travailleurs.
+    C’est une obligation de l’employeur d’assurer la sécurité de ses salariés comme l’indique le droit à la déconnexion :
+</Paragraph>
+
+<div class="full-center mt-2 mb-5">
+    <Operation Model=@(new(UriProvider.Get(AbmUri.Deconnexion), new(Class: "filled"))) />
+</div>

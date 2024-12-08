@@ -1,0 +1,14 @@
+﻿.common__paragraph {
+    font-size: var(--fontsize);
+    background-color: var(--filled--color);
+    color: inherit;
+    line-height: 200%;
+}
+
+.common__paragraph:has(+ .common__paragraph) {
+    margin-bottom: 0.5rem;
+}
+
+.common__paragraph:has(.common__operation) {
+  vertical-align: middle;
+}

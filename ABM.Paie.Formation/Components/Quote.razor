@@ -1,0 +1,12 @@
+﻿@using ABM.Paie.Formation.Models
+@using Common.Components.Bases
+@inherits BaseTemp
+
+<div class=@_builder.Add("abm__quote")>
+    <span>@Model?.Text</span> <span class="name">@Model?.Author</span>
+</div>
+
+@code {
+    [Parameter]
+    public QuoteModel? Model { get; set; }
+}

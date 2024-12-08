@@ -1,0 +1,60 @@
+﻿@page "/Actualites"
+@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Enumerations
+@using Common.Extensions
+@using Common.Models
+@inject IUriProvider UriProvider
+@inject INewsService News
+
+<Section Model=@UriProvider.Get(AbmUri.Actualites) />
+
+@foreach (var actualite in News.Recaps)
+{
+    <div class="actualites__recap">
+        <Section Model=actualite.Uri Level=SectionLevel.H2/>
+        
+        <!--<div class="full-center column mb-3">
+            <h3>@actualite.Title</h3>
+            <div>
+                <Image Model=actualite.Image />
+            </div>
+        </div>-->
+
+        <div class="actualites__descriptions mt-5">
+            @foreach (var news in actualite.News)
+            {
+                <h3>@((MarkupString)news.Title)</h3>
+
+                @if (news.Descriptions?.Any() ?? false)
+                {
+                    <ul class="leftseparator mb-3">
+                        @foreach (var description in news.Descriptions)
+                        {
+                            <li>@((MarkupString)description)</li>
+                        }
+                    </ul>
+                }
+                <Operation Model=@news.Uri.ToDefaultOperation(content: news.Action, activatorClass: "filled") />
+            }
+        </div>
+    </div>
+
+    <hr />
+}
+
+
+
+<Section Model=UriProvider.Get(AbmUri.Maj) />
+
+@{
+    IEnumerable<TabModel> versions = [
+        new(new UriModel("#20261223.0", "version 20261223.0"),
+        @<ul class="abm__bullet">
+            <li>Refonte du site web ABM Paie</li>
+        </ul>)
+    ];
+}
+
+<PanelSet Class="grow mb-5" Templates=versions AutoToggle=true />

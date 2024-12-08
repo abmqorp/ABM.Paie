@@ -1,0 +1,11 @@
+﻿@using Common.Components.Bases
+@inherits BaseTemp
+
+<p class=@_builder.Add("common__paragraph")>
+    @ChildContent
+</p>
+
+@code {
+    [Parameter, EditorRequired]
+    public RenderFragment ChildContent { get; set; }
+}

@@ -1,0 +1,177 @@
+﻿@page "/abmpaie"
+@using ABM.Paie.Formation.Components
+@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Features.Satisfactions
+@using ABM.Paie.Formation.Resources
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Enumerations
+@using Common.Extensions
+@using Common.Models
+@inject IUriProvider UriProvider
+
+<Section Model=@UriProvider.Get(AbmUri.AbmPaie) />
+
+<Section Model=@UriProvider.Get(AbmUri.Organigramme) Level=SectionLevel.H2 />
+
+@{
+    IEnumerable<TabModel> panels = [
+        new(
+            new UriModel("#autoentrepreneuse", "Auto-entrepreneuse"),
+@<div class="wrap">
+    <Image Model=@UriProvider.Get(AbmImage.LogoThin, 8) />
+    <ul class="grow mx-2">
+        <li class="my-2"><span class="primary">ABMq</span>, SIRET : 933155970 00017</li>
+        <li class="my-2">Date de création : 18/09/2024</li>
+        <li class="my-2">Code APE : 8559B</li>
+        <li class="my-2">
+            Déclaration d’activité enregistrée sous le 93132355313.<br />
+            Cet enregistrement ne vaut pas agrément de l’État.
+        </li>
+    </ul>
+</div>,
+            true
+        ),
+        new(
+            new UriModel("#formatrice", "Formatrice"),
+@<div class="column">
+    <ul>
+        <li><Paragraph><span class="primary">8 ans d’expérience</span> Silae : Formatrice et Responsable du service Formation</Paragraph></li>
+        <li><Paragraph><span class="primary">430+ formations</span> dispensées en tant que Formatrice en clientèle - Silae</Paragraph></li>
+        <li><Paragraph><span class="primary">3300+ heures</span> de formations dispensées en tant que Formatrice en clientèle - Silae</Paragraph></li>
+    </ul>
+    <Operation Class="my-1" Model=UriProvider.Get(AbmUri.Experience).ToDefaultOperation() />
+</div>
+        ),
+        new(
+            UriProvider.Get(AbmUri.RefAssistance),
+@<div class="column">
+    <Paragraph>
+        Pour toutes demandes relatives à une assistance technique et/ou pédagogique, je suis à votre écoute à l’adresse :
+    </Paragraph>
+    <Operation Class="my-1 primary" Model=@(UriProvider.Get(AbmMail.Assistance)) />
+    <Operation Class="my-1" Model=UriProvider.Get(AbmUri.RefAssistance).ToDefaultOperation() />
+</div>
+        ),
+        new(
+            UriProvider.Get(AbmUri.RefHandicap),
+@<div class="column">
+    <Paragraph>
+        Pour toutes demandes relatives à un handicap, je suis à votre écoute à l’adresse :
+    </Paragraph>
+    <Operation Class="my-1 primary" Model=UriProvider.Get(AbmMail.RefHandicap) />
+    <Operation Class="my-1" Model=UriProvider.Get(AbmUri.RefHandicap).ToDefaultOperation() />
+</div>
+        ),
+        new(
+            UriProvider.Get(AbmUri.RefPrevention),
+@<div class="column">
+    <Paragraph>
+        N’hésitez pas à prendre contact avec le référent prévention à l’adresse :
+    </Paragraph>
+    <Operation Class="my-1 primary" Model=UriProvider.Get(AbmMail.RefPrevention) />
+    <Operation Class="my-1" Model=UriProvider.Get(AbmUri.RefPrevention).ToDefaultOperation() />
+</div>
+        ),
+    ];
+}
+
+<div class="wrap justify-center mb-5">
+    <div class="column flex-center mx-3">
+        <Picture Model=@UriProvider.Get(AbmImage.MMarquisAvatar) Signature=@UriProvider.Get(AbmImage.MjoSignature, 2.5) />
+        <span class="large name">Marine MARQUIS</span>
+    </div>
+
+    <PanelSet Class="organigramme--panelset grow mt-2" Templates=panels AutoToggle=true />
+</div>
+
+
+
+<Section Model=UriProvider.Get(AbmUri.Indicateurs) Level=SectionLevel.H2 />
+
+<div>
+    <SatisfactionComponent Year=_latestSatisfaction.Key Model=_latestSatisfaction.Value HasDetails=true />
+
+    <hr class="my-4" />
+
+    <select name ="satisfactions" class="mb-2" @onchange =SetSatisfaction>
+        <option>Choisir une année pour consulter les indicateurs associés.</option>
+        @foreach (var index in SatisfactionResource.Archive.Select(s => s.Key.ToString()))
+        {
+            <option value=@index>Indicateurs de l’année @index</option>
+        }
+    </select>
+    
+    @if (_selectedSatisfaction.Value is not null)
+    {
+        <SatisfactionComponent Year=_selectedSatisfaction.Key Model=_selectedSatisfaction.Value HasDetails=true />
+    }
+</div>
+
+
+
+<Section Model=UriProvider.Get(AbmUri.Valeurs) Level=SectionLevel.H2 />
+
+<Value Model=Values.Dictionary[Values.Key.Respect] Size="10" />
+
+<Paragraph Class="mt-5">
+    Je mets un point d’honneur sur cette valeur au quotidien.
+</Paragraph>
+<Paragraph Class="mb-5">
+    Je la décline dans mon métier et au sein d’ABM Paie. 
+    Nos échanges ainsi que les formations doivent se faire dans l’écoute, la bienveillance et le respect mutuel.
+</Paragraph>
+
+<Value Model=Values.Dictionary[Values.Key.Quality] Size="10" />
+
+<Paragraph Class="mt-5">
+    Mon catalogue de formation ne reflète pas toutes mes connaissances sur la paie et la DSN.
+</Paragraph>
+<Paragraph Class="mb-5">
+    Ma priorité est avant tout de délivrer des formations de qualité, tant dans le contenu que dans la forme, 
+    dans la veille technique que dans la mise à jour continue des supports. 
+    C’est pourquoi, de nouvelles formations sont en préparation mais pour une qualité de pédagogie ne seront visibles 
+    que lorsque tous les critères de qualité seront validés.
+</Paragraph>
+
+<Value Model=Values.Dictionary[Values.Key.Organization] Size="10" />
+
+<Paragraph Class="my-5">
+    Animer, ou insuffler de l’âme, j’ai à cœur que les moments passés en formation se fassent dans la joie, 
+    le plaisir et la bonne humeur, pour une assimilation de connaissance réussie.
+</Paragraph>
+
+<Value Model=Values.Dictionary[Values.Key.Originality] Size="10" />
+
+<Paragraph Class="my-5">
+    J’ai la volonté de rendre mes formations originales par leur fil conducteur, leur thème et leurs formats divers et complets 
+    (nombreux exemples de bulletins, exercices de mise en application, quiz via des formations numériques, etc.).
+</Paragraph>
+
+<Value Model=Values.Dictionary[Values.Key.Curiosity] Size="10" />
+
+<Paragraph Class="mt-5">
+    Un de mes objectifs est de vous rendre curieux sur la thématique technique et complète qu’est la paie. 
+    J’ai le souhait de réussir à vous transmettre le sentiment de magie que j’éprouve à découvrir toutes les facettes de la paie 
+    au travers des cahiers techniques NEODèS et NEORèS et grâce à la puissance des logiciels.
+</Paragraph>
+<Paragraph Class="mb-5">
+    Cette curiosité fait partie de moi, elle nourrit mon désir de création de nouvelles formations 
+    mais me pousse également dans mon quotidien. 
+    Cela s’est traduit par ma volonté de retourner sur les bancs de l’université 
+    en m’étant inscrite aux cursus universitaires pour découvrir de nouveaux logiciels de conception de digital formation.
+</Paragraph>
+
+@code {
+    private KeyValuePair<int, SatisfactionModel?> _latestSatisfaction => SatisfactionResource.Last;
+    private KeyValuePair<int, SatisfactionModel?> _selectedSatisfaction { get; set; }
+
+    private void SetSatisfaction(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var index) && SatisfactionResource.Dictionary.TryGetValue(index, out var value))
+        {
+            _selectedSatisfaction = new(index, value);
+        }
+        else _selectedSatisfaction = default;
+    }
+}

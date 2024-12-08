@@ -1,0 +1,9 @@
+﻿.common__image {
+    height: inherit;
+    width: inherit;
+}
+
+.inline {
+    height: calc(var(--fontsize) * 1.125);
+    vertical-align: text-top;
+}

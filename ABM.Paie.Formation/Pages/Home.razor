@@ -1,0 +1,163 @@
+﻿@page "/"
+@using ABM.Paie.Formation.Components
+@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Extensions
+@using ABM.Paie.Formation.Features.Satisfactions
+@using ABM.Paie.Formation.Features.Sponsors
+@using ABM.Paie.Formation.Resources
+@using ABM.Paie.Formation.Services
+@using Common.Components
+@using Common.Extensions
+@using Common.Models
+@inject IUriProvider UriProvider
+@inject INewsService News
+
+<PageTitle>ABM Paie</PageTitle>
+
+@{
+    var quotes = Quotes.List.Randomized;
+}
+
+<div class="full-center column">
+
+    <h1>Faire découvrir, progresser et se perfectionner</h1>
+
+    <Paragraph Class="large mb-5">
+        Mon objectif est de vous faire monter en compétence sur les domaines de la paie et de la DSN.
+    </Paragraph>
+
+    <Carousel Templates=quotes[0..6] Class="quote full-width">
+        <Quote Model=context />
+    </Carousel>
+
+
+
+    <Section Model=UriProvider.Get(AbmUri.Indicateurs) />
+
+    @{
+        var satisfaction = SatisfactionResource.Latest;
+    }
+
+    <SatisfactionComponent Year=satisfaction.Key Model=satisfaction.Value />
+    <Operation
+        Class="mt-2"
+        Model=@(new(UriProvider.Get(AbmUri.Indicateurs).ToBase(content: "consulter les indicateurs détaillés"), new(Class: "primary"))) />
+
+
+
+    <Section Model=UriProvider.Get(AbmUri.Valeurs) />
+
+    @{
+        IEnumerable<(string Word, int Position)> valeurs = [
+            new("Respect", 3),
+            new("Qualité,", 1),
+            new("Animation", 4),
+            new("Originalité", 2),
+            new("Curiosité", 5),
+        ];
+    }
+
+    <div class="valeurs">
+        @foreach (var key in Enum.GetValues<Values.Key>())
+        {
+            <Value Class=@(key is not Values.Key.Curiosity ? "mb-5" : "") Model=Values.Dictionary[key] Size=5 />
+        }
+    </div>
+
+
+
+    <Section Model=UriProvider.Get(AbmUri.Temoignages) />
+
+    @{
+        IEnumerable<SponsorModel> sponsors = [new(
+            [
+                "« Ayant été formés par Marine MARQUIS lorsqu’elle était en charge de la formation chez Silae et satisfait, c’est tout naturellement "
+                    + "que nous avons fait appel à ses services lorsqu’elle a créé sa structure.",
+                "Et nous ne regrettons pas. À l’écoute des besoins et du public, consciencieuse, pédagogue, que ce soit sur des programmes de base "
+                    + "ou des formations personnalisées à la carte, nous avons toujours été enchantés de cette collaboration avec une efficacité "
+                    + "et des résultats particulièrement bons.",
+                "Je recommande sans réserve. »",
+            ],
+            new(2025, 12, 22),
+            "Laurent",
+            "Fenech",
+            "Associé-fondateur et dirigeant",
+            "Aix@compta – Audit & Conseil"
+        )];
+
+        foreach (var sponsor in sponsors)
+        {
+            <SponsorComponent Class="sponsor mb-5" Model=sponsor />
+        }
+    }
+
+    <Carousel Templates=quotes[6..12] Class="quote full-width">
+        <Quote Model=context />
+    </Carousel>
+
+
+
+    <Section Model=UriProvider.Get(AbmUri.Actualites) />
+
+    @{
+        var actualites = News.Recaps.Take(5);
+    }
+
+    <Carousel Class="mb-5" Templates=actualites Interval=null Batch=2 HasLoop=false>
+        <Card Class="xl mx-2">
+            <Title>
+                <Paragraph Class="h2">
+                    @context.LongDate
+                </Paragraph>
+            </Title>
+            <!--<Illustration>
+                <Image Model=context.Image />
+            </Illustration>-->
+            <Description>
+                <Paragraph Class="italic my-auto">
+                    @context.Title
+                </Paragraph>
+            </Description>
+            <Action>
+                <Operation Model=@UriProvider.Get(AbmUri.Actualites).ToDefaultOperation(context.Id, activatorClass: "primary") />
+            </Action>
+        </Card>
+    </Carousel>
+
+    <Carousel Templates=quotes[24..30] Class="quote full-width">
+        <Quote Model=context />
+    </Carousel>
+    
+
+
+    <Section Model=UriProvider.Get(AbmUri.Partenariats) />
+    
+    @{
+        var partenariats = new (UriModel Model, (string Illustration, string Description, string Action) Classes, string Description)[]
+        {
+            new(UriProvider.Get(AbmUri.Alassio), ("pe-2 py-2 filled alassio", "my-auto", "alassio"), "« Une plateforme de paie et RH à la hauteur de vos enjeux. »"),
+            // new(UriProvider.Get(AbmUri.Alassio), "filled alassio", "« Co-construite avec les cabinets comptables, Alassio est l’alternative puissante, moderne et interopérable aux solutions historiques. »"),
+            // new(UriProvider.Get(AbmUri.Facilae), ("", "", "facilae"), "« Facilite vos migrations et vos paramétrages dans Silae... »"),
+            new(UriProvider.Get(AbmUri.Prismatik), ("", "", "prismatik"), "« Chez Prismatik, nous créons des jeux sérieux physiques et sur-mesure »"),
+        };
+    }
+    
+    <Carousel Class="mb-5" Templates=partenariats.Randomized Batch=3>
+        <Card Class="mx-2">
+            <Illustration>
+                @* <div class="filled @context.Class"> *@
+                    <Image Class=@context.Classes.Illustration Model=context.Model.Image />
+                @* </div> *@
+            </Illustration>
+            <Description>
+                <Paragraph Class=@($"italic {context.Classes.Description}")>
+                    @context.Description
+                </Paragraph>
+            </Description>
+            <Action>
+                <Operation Model=@(new(context.Model.ToBase(content: "visiter " + context.Model.Content), new(Class: $"filled {context.Classes.Action}"))) />
+            </Action>
+        </Card>
+    </Carousel>
+
+</div>

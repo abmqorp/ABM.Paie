@@ -1,0 +1,11 @@
+﻿@using Common.Components.Bases
+@using Common.Components.Templates
+@using Common.Models
+@inherits BaseTemp
+
+<ImageTemplate Class=@_builder Label=@Model.Label Source=@Model.Source Scale=Model.Scale Property=Model.Property />
+
+@code {
+    [Parameter, EditorRequired]
+    public ImageModel Model { get; set; }
+}

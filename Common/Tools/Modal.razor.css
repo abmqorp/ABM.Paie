@@ -1,0 +1,85 @@
+.common__modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--shade-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  z-index: 1000;
+  z-index: attr(data-zindex type(<number>), 1000);
+  overscroll-behavior: contain;
+}
+
+.common__modal__close {
+  position: absolute;
+  right: 0;
+  border-radius: 0.5rem;
+  padding: .25rem;
+
+  &.top {
+    top: 0;
+    transform: translate(100%, -100%);
+    color: var(--danger);
+  }
+
+  &.bottom {
+    bottom: 0;
+    z-index: 1;
+    margin: .5rem;
+  }
+}
+
+.common__modal__wrapper {
+  background: var(--white);
+  border-radius: 8px;
+  min-width: var(--minwidth);
+  width: 90%;
+  max-width: calc(90 / 100 * var(--maxwidth));
+  box-shadow: 0 0.125rem 0.25rem 0.125rem var(--shade-dark);
+  position: relative;
+}
+
+.common__modal {
+  width: stretch;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.common__modal__scrollable {
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.common__modal__header {
+  flex-direction: column;
+  padding: 0;
+  margin-right: 1rem;
+}
+
+.common__modal__banner {
+  position: sticky;
+  top: 0;
+}
+
+.common__modal__header,
+.common__modal__content {
+  padding: 1rem;
+}
+
+.common__modal__footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--gray-light);
+  padding: 1rem 1rem 1.5rem 1rem;
+}
+
+/*.close {
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  vertical-align: top;
+}*/

@@ -1,0 +1,35 @@
+﻿.common__activator {
+  color: inherit;
+  font-size: var(--fontsize);
+  display: flex;
+  align-items: center;
+}
+
+.common__activator.large {
+  font-size: 1.25rem;
+}
+
+.common__activator.h2 {
+  font-size: 2.5rem;
+}
+
+div:has(> svg) + div {
+  margin-left: 0.25rem;
+}
+
+div + div:has(> svg) {
+  display: flex;
+  align-items: center;
+}
+
+.common__activator:not(.full-width) > div:has(+ div > svg) {
+  margin-right: 0.25rem;
+}
+
+.common__activator.full-width > div:has(+ div > svg) {
+  width: stretch;
+}
+
+div > span {
+  display: inline;
+}

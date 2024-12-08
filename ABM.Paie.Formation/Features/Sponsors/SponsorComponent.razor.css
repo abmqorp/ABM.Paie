@@ -1,0 +1,13 @@
+.abm__sponsor {
+  --filled--color: var(--gray-light);
+  background: var(--filled--color);
+  color: var(--gray-dark);
+
+  & .abm__sponsor__info .common__paragraph {
+    color: var(--primary-dark);
+
+    &:not(:last-child) {
+      font-weight: bold;
+    }
+  }
+}

@@ -1,0 +1,146 @@
+﻿@using Common.Components
+@using Common.Enumerations.Svg
+@using Common.Extensions
+@using Model = SatisfactionModel
+
+@if (Model is not null)
+{
+    var title = $"Indicateurs {Year} : {(Model.Percentage is double percentage ? percentage.ToString("P0") : "N/A")} de satisfaction ({Model.SurveyCount} avis)";
+    var header = HasDetails ? title + $", {(Model.WithdrawalPercentage is double withdrawalPercentage ? withdrawalPercentage.ToString("P0") : "N / A")} d’abandon" : title;
+
+    <div class="abm__satisfaction">
+        <Paragraph Class="bold large">@header</Paragraph>
+        
+        <div class="abm__satisfaction__content">
+            @if (Model?.Comments.Any() ?? false)
+            {
+                <h5>@Model.Comments.Count().MakeAgree("Commentaire") :</h5>
+                <ul class="mb-3">
+                    @foreach (var comment in Model.Comments)
+                    {
+                        <li>« @comment »</li>
+                    }
+                </ul>
+            }
+    
+            <Paragraph Class="italic">@Update</Paragraph>
+    
+            @if (HasDetails)
+            {
+                <Operation 
+                    Class="mt-1"
+                    Model=@(new(new(Content: $"visualiser le détail des indicateurs {Year}"), new(SvgIcon.Info, Class: "primary"), () => _modalOpen = true)) />
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="abm__satisfaction__null column full-center">
+        <Paragraph Class="bold large">
+            Indicateurs @Year : en cours de calcul...
+        </Paragraph>
+    
+        <Icon Class="h1 my-2" Content=SvgIcon.Calculate />
+    </div>
+
+    <Paragraph Class="italic">@Update</Paragraph>
+}
+
+
+
+@if (Model is not null)
+{
+    var counter = 0;
+
+    <Common.Tools.Modal @bind-IsOpen=_modalOpen Title=@($"Détail des indicateurs pour l’année {Year}")>
+        <Banner>
+            <div class="satisfaction__template__header">
+                <Paragraph Class="bold large">
+                    En @Year :
+                </Paragraph>
+                <Paragraph Class="bold large">
+                    @Model.SurveyCount avis @Model.SurveyCount.MakeAgree("réparti") sur @Model.SurveyTrainingCount.Agree("formation")
+                    pour @Model.LearnerCount.Agree(["apprenant", "formé"]) sur @Model.Details.Count().Agree("formation")
+                    <br />
+                    @Model.WithdrawalCount.Agree("abandon") pour @Model.LearnerCount.Agree(["apprenant", "formé"]) sur @Model.Details.Count().Agree("formation")
+                    <br />
+                    @Model.SurveyPercentage.ToString("P0") des avis obtenus au questionnaire de satisfaction à chaud
+                </Paragraph>
+            </div>
+        </Banner>
+        <ChildContent>
+            <div class="satisfaction__template__details pb-3">
+                @foreach (var detail in Model.Details)
+                {
+                    <h3>
+                        Évaluation de la formation :
+                    </h3>
+                    <Paragraph Class="large">@detail.Training.Title (@detail.Training.DurationInHours heures)</Paragraph>
+                    
+                    @if (detail.SurveyCount > 0)
+                    {
+                        <h3>Note issue du questionnaire de satisfaction à chaud</h3>
+                        <Paragraph Class="primary-dark">
+                            Note générale de la formation sur 10 étoiles : @((detail.Percentage * 10).ToString("#,##0.#") + " / 10")
+                        </Paragraph>
+                        
+                        @if (detail.HasComments)
+                        {
+                            <h3>Commentaires issus du questionnaire de satisfaction à chaud :</h3>
+                            
+                            if (detail.StrongPoints.Any())
+                            {
+                                <h5>Quels sont les points forts de cette formation ?</h5>
+                                <ul>
+                                    @foreach (var comment in detail.StrongPoints)
+                                    {
+                                        <li>« @comment »</li>
+                                    }
+                                </ul>
+                            }
+                            
+                            if (detail.WeakPoints.Any())
+                            {
+                                <h5>Quels sont les points faibles de cette formation ?</h5>
+                                <ul class="mb-5">
+                                    @foreach (var comment in detail.WeakPoints)
+                                    {
+                                        <li>« @comment »</li>
+                                    }
+                                </ul>
+                            }
+                        }
+                    }
+
+                    <Paragraph Class="bold">
+                        @detail.SurveyCount avis sur @detail.LearnerCount.Agree("apprenant") (@detail.WithdrawalCount.Agree("abandon"))
+                    </Paragraph>
+
+                    @if (++counter != Model.Details.Count())
+                    {
+                        <hr class="mt-5" />
+                    }
+                }
+            </div>
+        </ChildContent>
+    </Common.Tools.Modal>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public int Year { get; set; }
+
+    [Parameter, EditorRequired]
+    public Model? Model { get; set; }
+
+    [Parameter]
+    public bool HasDetails { get; set; }
+
+    private string Update => $"Mise à jour : {(Date.Day < 16 ? "début" : "fin") + " " + Date.ToString("MMMM yyyy")}"
+        + (Year < DateTime.Today.Year ? ", chiffres en adéquation avec les informations transmises sur le BPF" : "");
+
+    private DateOnly Date => Model?.Update ?? new DateOnly(Year, 01, 01);
+
+    private bool _modalOpen;
+}

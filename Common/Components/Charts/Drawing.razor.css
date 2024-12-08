@@ -1,0 +1,134 @@
+/* TODO FIX: remove code below */
+[data-color="shade"] {
+  --color: var(--shade);
+}
+[data-color="shade-dark"] {
+  --color: var(--shade-dark);
+}
+[data-color="black"] {
+  --color: var(--black);
+}
+[data-color="white"] {
+  --color: var(--white);
+}
+[data-color="primary"] {
+  --color: var(--primary);
+}
+[data-color="primary-dark"] {
+  --color: var(--primary-dark);
+}
+[data-color="danger"] {
+  --color: var(--danger);
+}
+[data-color="warning"] {
+  --color: var(--warning);
+}
+[data-color="success"] {
+  --color: var(--success);
+}
+[data-color="gray-light"] {
+  --color: var(--gray-light);
+}
+[data-color="gray-dark"] {
+  --color: var(--gray-dark);
+}
+[data-color="gray"] {
+  --color: var(--gray);
+}
+[data-color="gold"] {
+  --color: var(--gold);
+}
+
+[data-color-contour="shade"] {
+  --color-contour: var(--shade);
+}
+[data-color-contour="shade-dark"] {
+  --color-contour: var(--shade-dark);
+}
+[data-color-contour="black"] {
+  --color-contour: var(--black);
+}
+[data-color-contour="white"] {
+  --color-contour: var(--white);
+}
+[data-color-contour="primary"] {
+  --color-contour: var(--primary);
+}
+[data-color-contour="primary-dark"] {
+  --color-contour: var(--primary-dark);
+}
+[data-color-contour="danger"] {
+  --color-contour: var(--danger);
+}
+[data-color-contour="warning"] {
+  --color-contour: var(--warning);
+}
+[data-color-contour="success"] {
+  --color-contour: var(--success);
+}
+[data-color-contour="gray-light"] {
+  --color-contour: var(--gray-light);
+}
+[data-color-contour="gray-dark"] {
+  --color-contour: var(--gray-dark);
+}
+[data-color-contour="gray"] {
+  --color-contour: var(--gray);
+}
+[data-color-contour="gold"] {
+  --color-contour: var(--gold);
+}
+
+.common__drawing {
+  /* TODO FIX: use variables below once attr(type<color>) is available across all browsers */
+  /*  --color: attr(data-color type(<color>));
+  --color-contour: attr(data-color-contour type(<color>));*/
+  fill: var(--color);
+  outline: none;
+}
+
+.common__drawing:not([focusable]) {
+  pointer-events: none;
+}
+
+.common__drawing[focusable] {
+  cursor: help;
+}
+
+.common__drawing[focusable]:hover, .common__drawing[focusable]:not([clicked]):focus {
+  fill: color(from var(--color) display-p3 calc(r - 0.15) calc(g - 0.15) calc(b - 0.15));
+}
+
+.common__piechart__detail {
+  stroke: var(--color-contour);
+  stroke-linecap: round;
+  stroke-width: 2%;
+}
+
+.common__barchart__detail {
+  stroke-width: 0;
+}
+
+.common__barchart__axis {
+  stroke: var(--color);
+  stroke-width: 0.33%;
+}
+
+.common__barchart__abscissa, .common__barchart__ordinate {
+  font-size: 0.033rem;
+}
+
+.common__bubblechart__detail {
+  stroke: var(--color-contour);
+  stroke-linecap: round;
+  stroke-width: 0.25%;
+}
+
+.common__bubblechart__detail[focusable] {
+  fill-opacity: 0.33;
+  stroke-width: 0.33%;
+}
+
+.common__drawing[focusable]:hover, .common__drawing[focusable]:not([clicked]):focus {
+  fill-opacity: 67;
+}

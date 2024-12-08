@@ -1,0 +1,24 @@
+@using Common.Components.Bases
+@using Microsoft.AspNetCore.Components.Web
+@inherits TooltipBase
+
+<button class=@_builder.Add("common__tooltip") type="button"
+    @attributes=AdditionalAttributes
+    @onclick=Activate @onmouseover=Show @onmouseout=Hide @onmousemove=Update @onfocusin=Show @onfocusout=Hide>
+    @if (ChildContent is not null)
+    {
+        <span>@ChildContent</span>
+    }
+    <div class="common__tooltip__text" opaque=@IsOpaque style=@Style>@Model</div>
+</button>
+
+@code {
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IDictionary<string, object>? AdditionalAttributes { get; set; }
+    [Parameter]
+    public RenderFragment? ChildContent {get; set;}
+
+    private bool IsOpaque { get; set; } = true;
+
+    protected override void Change(TipEventArgs<string>? args) => IsOpaque = args is null;
+}

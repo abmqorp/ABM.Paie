@@ -1,0 +1,37 @@
+﻿@using Common.Components.Bases
+@using Common.Enumerations;
+@using Common.Models
+@using Microsoft.AspNetCore.Components.Web
+@typeparam T
+@inherits BaseTemp
+
+<div class=@_builder.Add("common__dropdown") @onfocusout=Reset>
+    <Operation Model=Title />
+    @if (Templates is not null && Templates.Any())
+    {
+        <div class=@($"common__dropdown__content{(_isDisplayed ? "" : " hidden")}")>
+            @foreach (var item in Templates) @ContentTemplate(item)
+        </div>
+    }
+</div>
+
+@code {
+    private bool _isDisplayed = false;
+
+    [Parameter]
+    public OperationModel? Title { get; set; }
+    [Parameter]
+    public IEnumerable<T>? Templates { get; set; } = new T[0];
+    [Parameter, EditorRequired]
+    public RenderFragment<T> ContentTemplate { get; set; }
+
+    private void Reset()
+    {
+        UpdateDisplay(false);
+    }
+
+    private void UpdateDisplay(bool isDisplayed)
+    {
+        _isDisplayed = isDisplayed;
+    }
+}
