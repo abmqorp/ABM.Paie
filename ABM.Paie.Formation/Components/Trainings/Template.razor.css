@@ -1,0 +1,57 @@
+.training__template__header {
+  justify-content: space-between;
+  width: stretch;
+  & .common__image {
+    height: 7rem;
+    width: 7rem;
+  }
+}
+
+.training__template__banner {
+  padding: 1rem;
+  & h3 {
+    font-size: 2rem;
+    margin: 0;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.training__template__banner, .training__template__banner > h3 {
+  color: var(--white);
+  background: var(--primary);
+}
+
+.training__template__banner {
+  & > .common__paragraph {
+    color: var(--white);
+    background: var(--primary);
+  }
+}
+
+.training__template__summary {
+  color: var(--primary-dark);
+  font-weight: bold;
+}
+
+h3 {
+  font-family: "Kaushan Script Regular";
+  font-weight: 100;
+  margin: 1.5rem 0 .5rem 0;
+}
+
+.training__template__program, ul {
+  justify-content: start;
+  width: stretch;
+}
+
+ul {
+  padding: 0 0.5rem;
+}
+
+li {
+  padding: 0.25rem 1.5rem;
+  background-image: url("/logos/abm-paie/abm-paie_bold.svg");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1rem;
+}

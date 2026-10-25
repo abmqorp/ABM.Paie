@@ -1,0 +1,38 @@
+﻿@{
+    var model = new Models.Training()
+    {
+        Title = "Les paramétrages du logiciel (My Silae) en vue de la DSN, dans le domaine du BTP",
+        TrainingDifficulty = Models.Training.Difficulty.Intermediary,
+        DurationInHours = 2,
+        TrainingType = Models.Training.Type.Remote,
+        LearnerProfile = "Utilisateurs du logiciel de paie My Silae",
+        LearnerPrerequisite = "Avoir plus d'un an de pratique sur le logiciel de paie My Silae",
+    };
+
+    model.Objectives = [
+        "Rappeler la méthode de paramétrage du logiciel de paie pour réaliser une DSN (Générale + FPOC)",
+        "Identifier les paramétrages indispensables au non-rejet d'une DSN dans le domaine du Bâtiment",
+        "Répondre aux diverses questions relatives à cette thématique",
+        "Illustrer ces savoirs sur un cas précis de votre portefeuille client",
+    ];
+
+    model.FollowUp = [
+        "Évaluation de pré-formation",
+        "Attestation de présence",
+        "Questions",
+        "Évaluation à chaud de la satisfaction et des compétences",
+        "Évaluation à froid de la satisfaction et des compétences (3 mois après, apprenant et commanditaire)",
+    ];
+
+    model.Program = [
+        new("Objectif DSN") { Items = [
+            "Auditer son dossier de paie en vue d'une conformité DSN",
+        ]},
+        new("Les FPOC") { Items = [
+            "Travailler le paramétrage du logiciel de paie en ce qui concerne les Feuilles de Paramétrages des Organismes Complémentaires (FPOC)",
+        ]},
+        new("Questions"),
+    ];
+}
+
+<Template Model=model />

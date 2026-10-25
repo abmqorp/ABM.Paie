@@ -1,0 +1,37 @@
+﻿@{
+    var model = new Models.Training()
+    {
+        Title = "L'environnement administratif du logiciel de paie My Silae",
+        Description = "De la gestion interne à la gestion client en adéquation avec les obligations DSN.",
+        TrainingDifficulty = Models.Training.Difficulty.Intermediary,
+        DurationInHours = 3.5,
+        TrainingType = Models.Training.Type.OnSiteOrRemote,
+        LearnerProfile = "Utilisateurs du logiciel de paie My Silae",
+        LearnerPrerequisite = "Avoir les droits administratifs adaptés sur le logiciel de paie My Silae",
+    };
+
+    model.Objectives = [
+        "Identifier les différents états intégrés au logiciel utiles à l'activité administrative interne au service paie",
+        "Déterminer une procédure interne pour la création des utilisateurs et la gestion de leurs droits",
+        "Reconnaître l'impact de tous les champs administratifs sur l'élaboration d'une DSN",
+    ];
+
+    model.FollowUp = [
+        "Évaluation de pré-formation",
+        "Attestation de présence",
+        "Questions",
+        "Évaluation à chaud de la satisfaction et des compétences",
+        "Évaluation à froid de la satisfaction et des compétences (3 mois après, apprenant et commanditaire)",
+    ];
+
+    model.Program = [
+        new("Le paramétrage administratif interne et client du logiciel de paie My Silae") { Items = [
+            "Les droits au niveau domaine, dossier et les droits fonctionnels des collaborateurs",
+            "L'interface administrative de gestion des outils RH, comptables et financiers",
+            "La distinction des paramétrages My Silae pour les besoins internes des besoins clients "
+                + "en lien avec les obligations de gestion des DSN (Déclarations Sociales Nominatives)",
+        ]},
+    ];
+}
+
+<Template Model=model />

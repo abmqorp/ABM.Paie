@@ -13,7 +13,8 @@
     var accueil = UriProvider.Get(AbmUri.Accueil);
     var linkedin = new OperationModel(UriProvider.Get(AbmUri.LinkedIn), new(Class: "white filled"));
 
-    var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, AbmUri.Catalogue, AbmUri.Demande]);
+    var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, //AbmUri.Catalogue, 
+        AbmUri.Demande]);
     var actualites = GetMenu([AbmUri.Actualites]);
     var headerAbmPaie = GetMenu([AbmUri.Abmpaie, AbmUri.Organigramme, AbmUri.Indicateurs, AbmUri.Valeurs, AbmUri.Qualiopi]);
     var experience = GetMenu([AbmUri.Experience, AbmUri.Cv, AbmUri.ChiffresSilae, AbmUri.RefAssistance, AbmUri.RefHandicap]);

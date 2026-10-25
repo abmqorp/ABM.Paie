@@ -1,0 +1,94 @@
+﻿@using Common.Components
+@using Common.Enumerations
+@using Common.ExtensionsTemp
+@using Microsoft.AspNetCore.Components.Web
+
+@if (IsOpen)
+{
+    <div class="common__modal__backdrop"
+        data-zindex=@ZIndex
+        tabindex="-1"
+        @ref=_backdropReference
+        @onclick=OnBackdropClick
+        @onkeydown=OnKeyDown
+        @onkeydown:stopPropagation=true>
+        <div class="common__modal" role="dialog" aria-modal="true" aria-label=@Title @onclick:stopPropagation=true>
+            <header>
+                <div>
+                    @Header
+                    <button class="close" aria-label="Close" @onclick=Close><Icon Content=Enumerations.Svg.SvgIcon.Close /></button>
+                </div>
+                @Banner
+            </header>
+            <body>@ChildContent</body>
+            @if (Footer is not null)
+            {
+                <footer>@Footer</footer>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool IsOpen { get; set; }
+    [Parameter]
+    public EventCallback<bool> IsOpenChanged { get; set; }
+    [Parameter]
+    public string Title { get; set; } = "";
+    [Parameter]
+    public bool CloseOnBackdropClick { get; set; } = true;
+    [Parameter]
+    public int? ZIndex { get; set; } = null;
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+    [Parameter]
+    public RenderFragment? Header { get; set; }
+    [Parameter]
+    public RenderFragment? Banner { get; set; }
+
+    private ElementReference _backdropReference;
+    private bool _wasOpen;
+    private bool _focusPending;
+
+    protected override void OnParametersSet()
+    {
+        if (IsOpen && !_wasOpen) _focusPending = true; 
+        _wasOpen = IsOpen;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool _)
+    {
+        if (IsOpen && _focusPending)
+        {
+            _focusPending = false;
+            await _backdropReference.FocusAsync();
+        }
+    }
+
+    private async Task OnBackdropClick()
+    {
+        if (!CloseOnBackdropClick)
+        {
+            return;
+        }
+        await Close();
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == Keyboard.Escape.Key)
+        {
+            await Close();
+        }
+    }
+
+    private async Task Close()
+    {
+        IsOpen = false;
+        _wasOpen = false;
+        await IsOpenChanged.InvokeAsync(false);
+    }
+}

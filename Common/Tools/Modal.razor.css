@@ -1,0 +1,64 @@
+.common__modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--shade-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  z-index: attr(data-zindex type(<number>), 1000);
+}
+
+.common__modal {
+  background: var(--white);
+  border-radius: 8px;
+  min-width: var(--minwidth);
+  width: 90%;
+  max-width: calc(90 / 100 * var(--maxwidth));
+  box-shadow: 0 0.125rem 0.25rem 0.125rem var(--shade-dark);
+}
+
+header {
+  flex-direction: column;
+  padding: 0;
+}
+
+header > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: stretch;
+  width: 100%;
+}
+
+header > div:first-child, footer {
+  padding: 1rem;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--gray-light);
+  justify-content: flex-end;
+  gap: .5rem;
+
+  & .close {
+    display: flex;
+    align-items: flex-end;
+    height: stretch;
+  }
+}
+
+.common__modal body {
+  padding: 1rem;
+  height: 60vh;
+  overflow-y: auto;
+}
+
+/*.close {
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  vertical-align: top;
+}*/

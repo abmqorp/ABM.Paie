@@ -1,0 +1,53 @@
+﻿@{
+    var model = new Models.Training()
+    {
+        Title = "L'essentiel des congés payés, des primes & de l'absence maladie",
+        Description = "Revoir les bases des congés payés, des primes et de l'absence maladie. Savoir repérer toutes les différentes méthodes de calcul "
+            + "possibles au travers d'exercices concrets. Assimiler l'impact de ces 3 thématiques sur le salaire brut d'un salarié.",
+        TrainingDifficulty = Models.Training.Difficulty.Advanced,
+        DurationInHours = 7,
+        TrainingType = Models.Training.Type.OnSite,
+        LearnerProfile = "Utilisateurs du logiciel de paie My Silae",
+        LearnerPrerequisite = "Avoir plus d'un an de pratique sur le logiciel de paie My Silae",
+    };
+
+    model.Objectives = [
+        "Produire un profil utilisateurs de primes sur My Silae",
+        "Expliquer l'impact d'une prime sur le bulletin de salaire selon son paramétrage",
+        "Comprendre et distinguer les différentes méthodes de calculs des congés payés",
+        "Décrire l'impact de certaines primes dans le taux horaire ou journalier du retrait des congés payés",
+        "Comprendre et distinguer les différentes méthodes de calculs de l'absence maladie",
+        "Décrire l'impact de certaines primes dans le taux horaire du retrait de la maladie non professionnelle",
+    ];
+
+    model.FollowUp = [
+        "Évaluation de pré-formation",
+        "Attestation de présence",
+        "Questions",
+        "Exercices sur la thématique abordée",
+        "Évaluation à chaud de la satisfaction et des compétences",
+        "Évaluation à froid de la satisfaction et des compétences (3 mois après, apprenant et commanditaire)",
+    ];
+
+    model.Program = [
+        new("Les primes") { Items = [
+            "Les profils utilisateurs de primes sur My Silae",
+            "Les caractéristiques d'une prime",
+        ]},
+        new("Les congés payés") { Items = [
+            "Acquisition, suivi, retenue et indemnités compensatrices de congés payés",
+            "Méthode en calendaire, en ouvrable et en ouvré",
+        ]},
+        new("L'absence maladie non professionnelle") { Items = [
+            "La méthode de retrait des absences en heures moyennes ou en heures réelles",
+            "Le maintien de la maladie sur le bulletin courant ou les N salaires rétablis",
+            "Le calcul des indemnités journalières de la sécurité sociale",
+        ]},
+        new("Primes, congés payés et maladie non professionnelle") { Items = [
+            "L'impact des primes sur les congés payés et la maladie non professionnelle",
+            "La loi DADDUE",
+        ]},
+    ];
+}
+
+<Template Model=model />

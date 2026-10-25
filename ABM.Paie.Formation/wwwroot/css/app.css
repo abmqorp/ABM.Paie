@@ -99,6 +99,7 @@ code {
   --whatsapp: #25d366;
   /* Variables */
   --minwidth: 28rem;
+  --maxwidth: 80rem;
 }
 
 /* --- --- --- --- --- */
@@ -133,7 +134,7 @@ body {
 #view {
   color: var(--gray-dark);
   margin: auto;
-  max-width: 80rem;
+  max-width: var(--maxwidth);
 }
 
 h1, .h1 {
@@ -198,7 +199,7 @@ h1, h2, h3, h4 {
 
 .valeurs {
   width: 100%;
-  max-width: 40rem;
+  max-width: calc(var(--maxwidth) / 2);
 }
 
 .column,
@@ -253,4 +254,8 @@ h1, h2, h3, h4 {
 
 .full-width {
   width: 100%;
+}
+
+.stretch-width {
+  width: stretch;
 }

@@ -1,10 +1,14 @@
 ﻿@page "/formations"
+@using ABM.Paie.Formation.Components.Trainings
+@using ABM.Paie.Formation.Enumerations
+@using ABM.Paie.Formation.Services
 @using Common.Graphics.Enumerations
 @using Common.Graphics.Svg.Enumerations
 @using Common.Graphics.Svg.Models
 @using static Common.Graphics.Models.Property
+@inject IUriProvider UriProvider
 
-<h2>Les déclarations sociales</h2>
+@* <Common.Components.Section Model=@UriProvider.Get(AbmUri.Catalogue) /> *@
 
 @{
     var top = new List<(string Text, Icon Icon, Color? Color)>()
@@ -158,17 +162,17 @@
 
 @* <Common.Graphics.Svg.Components.Container Model=svg /> *@
 
-<Common.Graphics.Svg.Components.Container Model=@(new Container(ViewBox.Icon) { X = 300, Y = 428.8, Width = 15, Height = 20, Fill = Color.PrimaryDark })>
+@* <Common.Graphics.Svg.Components.Container Model=@(new Container(ViewBox.Icon) { X = 300, Y = 428.8, Width = 15, Height = 20, Fill = Color.PrimaryDark })>
     <Common.Graphics.Svg.Components.Group Model=@(new Group()) Text="DSN de substitution" Position=Common.Tools.Tips.Position.Right>
         <Common.Graphics.Svg.Components.Rect Model=@(new Rect(240, -672, 50, 40) { Fill = Color.White }) />
         <Common.Graphics.Svg.Components.Path Model=@(new Path(Icon.Computer) { Transform = new Scale(0.5).Translate(new(480, -480)) }) />
         <Common.Graphics.Svg.Components.Path Model=@(new Path(Icon.ChangeCircle) { Transform = new Scale(0.25).Translate(new(1440, -1560)) }) />
     </Common.Graphics.Svg.Components.Group>
-</Common.Graphics.Svg.Components.Container>
+</Common.Graphics.Svg.Components.Container> *@
 
 @* <Common.Graphics.Svg.Components.Container Model=dsnSub Text="DSN de substitution" Position=Common.Tools.Tips.Position.Bottom /> *@
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" fill="var(--gray-dark)">
+@* <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" fill="var(--gray-dark)">
     <g text-anchor="middle" font-size="9rem">
         <svg x="0" y="0" width="15%" height="20%" viewBox="0 -960 960 960">
             <text x="50%" y="-82.5%">SALARIÉ</text>
@@ -351,7 +355,7 @@
         <text x="50%" y="-38.5%" text-anchor="middle" font-size="8rem">AER</text>
         <path d=@Icon.Mail.Path transform="scale(0.50) translate(480, -480)" />
     </svg>
-</svg>
+</svg> *@
 
 @* <div>
     <p>
@@ -361,5 +365,14 @@
             => new KeyValuePair<Dsn.Enums.Code, (Dsn.Enums.Trigger, Dsn.Enums.Cardinality)>(b.Key, b.Value.First())).First()))
     </p>
 </div> *@
+
+<Common.Components.Section Model=@UriProvider.Get(AbmUri.Demande) />
+
+<EnvironnementAdministratifMySilae />
+<BasesMySilae />
+<ParametragesDsnBtp />
+<EssentielCongesPayes />
+<EditionsHistoriques />
+<InitiationScriptae />
 
 @code { }
