@@ -7,6 +7,7 @@
   justify-content: center;
   outline: none;
   z-index: attr(data-zindex type(<number>), 1000);
+  overscroll-behavior: contain;
 }
 
 .common__modal {
@@ -16,6 +17,8 @@
   width: 90%;
   max-width: calc(90 / 100 * var(--maxwidth));
   box-shadow: 0 0.125rem 0.25rem 0.125rem var(--shade-dark);
+  overscroll-behavior: contain;
+  overflow: hidden;
 }
 
 header {

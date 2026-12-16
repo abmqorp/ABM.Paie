@@ -26,4 +26,6 @@ public enum AbmImage
     WhatsAppInline,
     [Description("whatsapp-glyph")]
     WhatsAppGlyph,
+    [Description("youtube")]
+    YouTube,
 }

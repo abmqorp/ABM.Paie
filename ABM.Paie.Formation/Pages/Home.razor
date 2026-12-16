@@ -2,6 +2,7 @@
 @using ABM.Paie.Formation.Components
 @using ABM.Paie.Formation.Enumerations
 @using ABM.Paie.Formation.Extensions
+@using ABM.Paie.Formation.Features.Satisfactions
 @using ABM.Paie.Formation.Resources
 @using ABM.Paie.Formation.Services
 @using Common.Components
@@ -21,7 +22,7 @@
     <h1>Faire découvrir, progresser et se perfectionner</h1>
 
     <Paragraph Class="large mb-5">
-        Mon objectif est de faire monter en compétence vos gestionnaires de paie sur les domaines de la paie et de la DSN.
+        Mon objectif est de vous faire monter en compétence sur les domaines de la paie et de la DSN.
     </Paragraph>
 
     <Carousel Templates=quotes[0..6] Class="quote full-width">
@@ -33,10 +34,11 @@
     <Section Model=UriProvider.Get(AbmUri.Indicateurs) />
 
     @{
-        var satisfaction = Satisfactions.Latest;
+        var satisfaction = SatisfactionResource.Latest;
     }
 
-    <Satisfaction Model=satisfaction />
+    @* <Satisfaction Model=satisfaction /> *@
+    <SatisfactionComponent Year=satisfaction.Key Model=satisfaction.Value />
 
 
 
@@ -103,7 +105,7 @@
     @{
         var partenariats = new (UriModel Model, string Class, string Description)[]
         {
-            new(UriProvider.Get(AbmUri.Facilae), "facilae", "« Facilite vos migrations et vos paramétrages dans Silae... »"),
+            // new(UriProvider.Get(AbmUri.Facilae), "facilae", "« Facilite vos migrations et vos paramétrages dans Silae... »"),
             new(UriProvider.Get(AbmUri.Prismatik), "prismatik", "« Chez Prismatik, nous créons des jeux sérieux physiques et sur-mesure »"),
         };
     }

@@ -1,5 +1,5 @@
 ﻿@page "/formations"
-@using ABM.Paie.Formation.Components.Trainings
+@using ABM.Paie.Formation.Features.Trainings
 @using ABM.Paie.Formation.Enumerations
 @using ABM.Paie.Formation.Services
 @using Common.Graphics.Enumerations
@@ -368,11 +368,17 @@
 
 <Common.Components.Section Model=@UriProvider.Get(AbmUri.Demande) />
 
-<EnvironnementAdministratifMySilae />
-<BasesMySilae />
-<ParametragesDsnBtp />
-<EssentielCongesPayes />
-<EditionsHistoriques />
-<InitiationScriptae />
+<div class="wrap justify-evenly mb-5">
+    <div>
+        <TrainingComponent Model=TrainingResource.BasesMySilae />
+        <TrainingComponent Model=TrainingResource.EssentielCongesPayes />
+        <TrainingComponent Model=TrainingResource.ParametragesDsnBtp />
+    </div>
+    <div>
+        <TrainingComponent Model=TrainingResource.AdministratifMySilae />
+        <TrainingComponent Model=TrainingResource.EditionsHistoriques />
+        <TrainingComponent Model=TrainingResource.InitiationScriptae />
+    </div>
+</div>
 
 @code { }

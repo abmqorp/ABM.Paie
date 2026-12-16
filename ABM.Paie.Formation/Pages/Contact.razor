@@ -45,11 +45,11 @@
         <Operation Model=@(new(UriProvider.Get(AbmUri.Call), new(SvgIcon.Call))) />
         <Operation Model=@(new(UriProvider.Get(AbmUri.Sms), new(SvgIcon.Sms))) />
         <Operation Model=@(new(UriProvider.Get(AbmUri.WhatsApp), new(Class: "whatsapp"))) />
-    </div>
-    <div class="column grow">
+        
         <h3>Une question ?</h3>
         <Operation Model=@(UriProvider.Get(AbmMail.PaieFormation)) />
-        
+    </div>
+    <div class="column grow">
         <h3>Demandes précises :</h3>
         <Operation Model=@(UriProvider.Get(AbmMail.RefHandicap)) Description="Sur le handicap" />
         <Operation Model=@(UriProvider.Get(AbmMail.Assistance)) Description="Sur l'assistance technique et pédagogique" />
@@ -62,9 +62,22 @@
 
 <Section Model=@UriProvider.Get(AbmUri.PagesOfficielles) Level=SectionLevel.H2 />
 
-<div class="row mb-5">
-    <Paragraph Class="bold">
-        Consulter mon réseau professionnel :
-    </Paragraph>
-    <Operation Model=@(new(UriProvider.Get(AbmUri.LinkedIn), new(Class: "linkedin"))) />
+@{
+    var officialPages = new (AbmUri Uri, string Description)[]
+    {
+        new(AbmUri.LinkedIn, "Consulter mon réseau professionnel : "),
+        new(AbmUri.YouTube, "Visiter ma chaîne @ABMPaie : "),
+    };
+}
+
+<div class="mb-5">
+    @foreach (var officialPage in officialPages)
+    {
+        <div class="row">
+            <Paragraph Class="bold">
+                @officialPage.Description
+            </Paragraph>
+            <Operation Class="mx-2" Model=@(new(UriProvider.Get(officialPage.Uri), new(Class: officialPage.Uri.ToString().ToLower()))) />
+        </div>
+    }
 </div>

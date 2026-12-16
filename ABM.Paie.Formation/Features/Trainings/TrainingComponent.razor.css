@@ -1,6 +1,7 @@
 .training__template__header {
   justify-content: space-between;
   width: stretch;
+
   & .common__image {
     height: 7rem;
     width: 7rem;
@@ -9,6 +10,7 @@
 
 .training__template__banner {
   padding: 1rem;
+
   & h3 {
     font-size: 2rem;
     margin: 0;
@@ -16,10 +18,10 @@
   }
 }
 
-.training__template__banner, .training__template__banner > h3 {
-  color: var(--white);
-  background: var(--primary);
-}
+  .training__template__banner, .training__template__banner > h3 {
+    color: var(--white);
+    background: var(--primary);
+  }
 
 .training__template__banner {
   & > .common__paragraph {
@@ -54,4 +56,34 @@ li {
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 1rem;
+}
+
+.training__card:has(+ .training__card) {
+  margin-bottom: 1.5rem;
+  margin-inline: 0.5rem;
+}
+
+.training__card {
+  & .common__card {
+    max-width: 32rem;
+    min-width: 24rem;
+    width: stretch;
+  }
+}
+
+.training__card__title {
+  font: bold 2rem 'Cabin Sketch Regular';
+  padding: 0.5rem;
+}
+
+.training__card__sponsor {
+  --filled--color: var(--gray-light);
+  background: var(--filled--color);
+  color: var(--gray-dark);
+  & .training__card__sponsor__info .common__paragraph {
+    color: var(--primary-dark);
+    &:not(:last-child){
+      font-weight: bold;
+    }
+  }
 }

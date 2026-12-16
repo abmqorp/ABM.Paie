@@ -25,7 +25,7 @@
 
 <Paragraph>
     J'ai réalisé plus de <b>2 200 heures de formation « Initiale »</b> en tant que formatrice en clientèle pour la société Silae. 
-    Pendant ces 4 années, j'ai traversé la France métropolitaine avec plus de 80% de formation en présentiel.
+    De 2016 à 2020, j'ai traversé la France métropolitaine avec plus de 80% de formation en présentiel.
 </Paragraph>
 
 <div class="wrap justify-evenly">
@@ -252,7 +252,7 @@
     [0, 20, 40, 60],
     new("Nombre d'heures de formation « Thématique Définie » en distanciel par thématique."),
     new(Color.Gray, Color.Primary),
-    description: $"<i class=\"danger\">Sélectionnez une formation sur le graphique pour voir sa description.</i>",
+    description: $"<span class=\"italic danger\">Sélectionnez une formation sur le graphique pour voir sa description.</span>",
     unit: hour)) />
 
 
@@ -309,6 +309,7 @@
         UriProvider.Get(AbmUri.HandicapActivateurDialogueSocial),
         UriProvider.Get(AbmUri.HandicapAideAst),
         UriProvider.Get(AbmUri.HandicapAideStationAssise),
+        UriProvider.Get(AbmUri.HandicapConceptionUniverselle),
     ]);
 
     IEnumerable<TabModel> handicapPanels = [

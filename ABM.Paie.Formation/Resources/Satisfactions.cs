@@ -9,7 +9,6 @@ public static class Satisfactions
     {
         new(2026, null),
         new(2025, new(0.95, new(2026, 04, 01), 2, 51, 10)),
-        new(2024, new(0.85, new(2025, 04, 01), 1, 15, 6)),
     });
 
     public static KeyValuePair<int, SatisfactionModel?> Last => GetAll().FirstOrDefault();

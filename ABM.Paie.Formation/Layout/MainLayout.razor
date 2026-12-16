@@ -12,6 +12,7 @@
 @{
     var accueil = UriProvider.Get(AbmUri.Accueil);
     var linkedin = new OperationModel(UriProvider.Get(AbmUri.LinkedIn), new(Class: "white filled"));
+    var youtube = new OperationModel(UriProvider.Get(AbmUri.YouTube), new(Class: "white filled"));
 
     var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, //AbmUri.Catalogue, 
         AbmUri.Demande]);
@@ -84,9 +85,9 @@
                         <Image Class="inline mx-1" Model=UriProvider.Get(AbmImage.WhatsAppGlyph) />
                         +33 7 48 10 65 39
                     </Paragraph>
-                    <span class="linkedin">
-                        <Operation Model=linkedin />
-                    </span>
+                    <span class="linkedin"><Operation Model=linkedin /></span>
+                    <span class="youtube mx-2"><Operation Class=@nameof(youtube) Model=youtube /></span>
+                    
                 </DropDownMenu>
             </div>
         </div>

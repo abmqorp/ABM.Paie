@@ -17,6 +17,8 @@ public static class EnumExtensions
 
         public string Description => value.Get<DescriptionAttribute>()?.Description ?? value.ToString();
 
+        public string? ViewBox => value.Get<ViewBoxAttribute>()?.ViewBox;
+
         private string GetPath() => value.Get<PathAttribute>()?.Path ?? value.ToString();
     }
 

@@ -5,7 +5,7 @@
 
 @if (Content is SvgIcon svg)
 {
-    <svg class=@_builder.Add("common__icon") xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+    <svg class=@_builder.Add("common__icon") xmlns="http://www.w3.org/2000/svg" viewBox=@(svg.ViewBox ?? "0 -960 960 960")>
         <path d=@svg.Path />
     </svg>
 }

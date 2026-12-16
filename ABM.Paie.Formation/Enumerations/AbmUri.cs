@@ -70,6 +70,8 @@ public enum AbmUri
     HandicapAideStationAssise,
     [Description("handicap-attestation-sensibilisation")]
     HandicapAttestationSensibilisation,
+    [Description("handicap-conception-universelle")]
+    HandicapConceptionUniverselle,
     [Description("handicap-devenir-referent")]
     HandicapDevenirReferent,
     [Description("handicap-rencontres-rhf-paca")]
@@ -101,6 +103,9 @@ public enum AbmUri
     [Description("whatsapp")]
     [Image(AbmImage.WhatsAppInline)]
     WhatsApp,
+    [Description("youtube")]
+    [Image(AbmImage.YouTube)]
+    YouTube,
     [Description("partenariats")]
     Partenariats,
     [Description("facilae")]

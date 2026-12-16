@@ -7,6 +7,8 @@ public static class Extensions
 {
     extension(Enum value)
     {
+        public string? ViewBox => value.Get<ViewBoxAttribute>()?.ViewBox;
+
         private string GetPath() => value.Get<PathAttribute>()?.Path ?? value.ToString();
     }
 

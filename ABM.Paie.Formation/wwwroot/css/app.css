@@ -97,6 +97,8 @@ code {
   --prismatik: #01a6c2;
   --linkedin: #0077b5;
   --whatsapp: #25d366;
+  --youtube2: #ff0033;
+  --youtube: #212121;
   /* Variables */
   --minwidth: 28rem;
   --maxwidth: 80rem;
@@ -178,6 +180,7 @@ h1, h2, h3, h4 {
   margin: auto;
   max-width: 80%;
   min-width: var(--minwidth);
+  margin-block: 2rem;
 }
 
 .facilae {
@@ -195,6 +198,11 @@ h1, h2, h3, h4 {
 
 .whatsapp {
   color: var(--whatsapp);
+}
+
+.youtube {
+  --color: var(--youtube);
+  color: var(--color);
 }
 
 .valeurs {

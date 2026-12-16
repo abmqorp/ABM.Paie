@@ -1,13 +1,38 @@
 ﻿@using ABM.Paie.Formation.Enumerations
 @using ABM.Paie.Formation.Services
 @using Common.Components
+@using Model = TrainingModel
 @inject IUriProvider UriProvider
 
-<div>
-    <button @onclick="() => _modalOpen = true">@Model.Title</button>
+<div class="training__card">
+    <Card>
+        <Title><span class="training__card__title">@Model.Title</span></Title>
+        <Description>
+            @if (Model.Sponsor is Sponsor sponsor)
+            {
+                <div class="training__card__sponsor mb-2">
+                    @foreach (var comment in sponsor.Comments)
+                    {
+                        <Paragraph>@comment</Paragraph>
+                    }
+                    <div class="training__card__sponsor__info">
+                        <Paragraph>@sponsor.FirstName @sponsor.LastName.ToUpper(), @sponsor.Postion
+                        @if (sponsor.Company is string company)
+                        {
+                            <br />
+                            @company
+                        }
+                        </Paragraph>
+                        <Paragraph>@sponsor.Date.ToString("MMMM yyyy")</Paragraph>
+                    </div>
+                </div>
+            }
+        </Description>
+        <Action><Operation Model=@(new(new(Content: "visualiser le programme"), new(Class: "primary"), () => _modalOpen = true)) /></Action>
+    </Card>
 </div>
 
-<Common.Tools.Modal @bind-IsOpen="_modalOpen" Title="Simple modal">
+<Common.Tools.Modal @bind-IsOpen="_modalOpen" Title=@($"Programme de la formation {Model.Title}")>
     <Header>
         <div class="training__template__header row">
             <h2>Programme</h2>
@@ -17,12 +42,16 @@
     <Banner>
         <div class="training__template__banner full-center column">
             <h3>Formation @TrainingDifficultyString : @Model.Title</h3>
-            @if (Model.Description is string description) { <Paragraph>@description</Paragraph> }
+            @if (Model.Description is string description)
+            {
+                <Paragraph>@description</Paragraph>
+            }
         </div>
     </Banner>
     <ChildContent>
         <div class="flex-center column">
             <p class="training__template__summary">@Model.DurationInHours heures - @TrainingTypeString</p>
+            <Paragraph>Tarif sur devis</Paragraph>
 
             <h3>Profil des apprenants</h3>
             <Paragraph><b>Public :</b> @Model.LearnerProfile</Paragraph>
@@ -30,12 +59,18 @@
 
             <h3>Objectifs pédagogiques</h3>
             <ul>
-                @foreach (var objective in Model.Objectives) { <li>@objective</li> }
+                @foreach (var objective in Model.Objectives)
+                {
+                    <li>@objective</li>
+                }
             </ul>
 
             <h3>Suivi de l'exécution et évaluation des résultats</h3>
             <ul>
-                @foreach (var followUp in Model.FollowUp) { <li>@followUp</li> }
+                @foreach (var followUp in Model.FollowUp)
+                {
+                    <li>@followUp</li>
+                }
             </ul>
 
             <h3>Programme de formation</h3>
@@ -48,7 +83,10 @@
                         var partTitle = (showIndex ? $"Partie {index++} : " : "") + part.Title;
                         <h5>@partTitle</h5>
                         <ul>
-                            @foreach (var item in part.Items) { <li>@item</li> }
+                            @foreach (var item in part.Items)
+                            {
+                                <li>@item</li>
+                            }
                         </ul>
                     }
                 }
@@ -71,21 +109,21 @@
 
 @code {
     [Parameter, EditorRequired]
-    public Models.Training Model { get; set; }
+    public Model Model { get; set; }
 
     private string TrainingTypeString => Model.TrainingType switch
     {
-        Models.Training.Type.OnSite => "Présentiel",
-        Models.Training.Type.Remote => "Distanciel",
-        Models.Training.Type.OnSiteOrRemote => "Présentiel ou Distanciel",
+        Model.Type.OnSite => "Présentiel",
+        Model.Type.Remote => "Distanciel",
+        Model.Type.OnSiteOrRemote => "Présentiel ou Distanciel",
         _ => throw new NotSupportedException()
 
     };
     private string TrainingDifficultyString => Model.TrainingDifficulty switch
     {
-        Models.Training.Difficulty.Initial => "initiale",
-        Models.Training.Difficulty.Intermediary => "intermédiaire",
-        Models.Training.Difficulty.Advanced => "perfectionnement",
+        Model.Difficulty.Initial => "initiale",
+        Model.Difficulty.Intermediary => "intermédiaire",
+        Model.Difficulty.Advanced => "perfectionnement",
         _ => throw new NotSupportedException()
 
     };
