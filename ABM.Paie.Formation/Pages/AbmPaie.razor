@@ -100,7 +100,9 @@
 <div>
     <SatisfactionComponent Year=_latestSatisfaction.Key Model=_latestSatisfaction.Value HasDetails=true />
 
-    <select name ="satisfactions" class="mt-5 mb-2" @onchange =SetSatisfaction>
+    <hr class="my-4" />
+
+    <select name ="satisfactions" class="mb-2" @onchange =SetSatisfaction>
         <option>Choisir une année pour consulter les indicateurs associés.</option>
         @foreach (var index in SatisfactionResource.Archive.Select(s => s.Key.ToString()))
         {

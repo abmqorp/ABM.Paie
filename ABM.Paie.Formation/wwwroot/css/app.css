@@ -93,11 +93,11 @@ code {
 
 :root {
   /* Colors */
+  --alassio: #322529;
   --facilae: #1695a3;
   --prismatik: #01a6c2;
   --linkedin: #0077b5;
   --whatsapp: #25d366;
-  --youtube2: #ff0033;
   --youtube: #212121;
   /* Variables */
   --minwidth: 28rem;
@@ -183,11 +183,18 @@ h1, h2, h3, h4 {
   margin-block: 2rem;
 }
 
+.alassio {
+  --color: var(--alassio);
+  color: var(--alassio);
+}
+
 .facilae {
+  --color: var(--facilae);
   color: var(--facilae);
 }
 
 .prismatik {
+  --color: var(--prismatik);
   color: var(--prismatik);
 }
 
@@ -266,4 +273,13 @@ h1, h2, h3, h4 {
 
 .stretch-width {
   width: stretch;
+}
+
+.sponsor {
+  border-radius: 1rem 1rem 50% 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem 3rem;
+  overflow: hidden;
 }

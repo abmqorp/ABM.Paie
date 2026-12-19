@@ -299,7 +299,8 @@ a, button {
 }
 
 a.filled, button.filled,
-*:not(.filled) > div.filled {
+*:not(.filled) > div.filled,
+.common__image.filled {
   --filled--color: var(--color);
   color: var(--white);
   background: var(--filled--color);

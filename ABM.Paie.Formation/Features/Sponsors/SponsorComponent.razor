@@ -1,0 +1,25 @@
+﻿@using Common.Components
+@using Common.Components.Bases
+@inherits BaseTemp
+
+<div class=@_builder.Add("abm__sponsor")>
+    @foreach (var comment in Model.Comments)
+    {
+        <Paragraph>@comment</Paragraph>
+    }
+    <div class="abm__sponsor__info mt-2">
+        <Paragraph>@Model.FirstName @Model.LastName.ToUpper(), @Model.Position
+        @if (Model.Company is string company)
+        {
+            <br />
+            @company
+        }
+        </Paragraph>
+        <Paragraph>@Model.Date.ToString("MMMM yyyy")</Paragraph>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public SponsorModel Model { get; set; }
+}

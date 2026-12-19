@@ -1,6 +1,6 @@
-﻿namespace ABM.Paie.Formation.Features.Trainings;
+﻿using ABM.Paie.Formation.Features.Sponsors;
 
-public sealed record Sponsor(IEnumerable<string> Comments, DateOnly Date, string FirstName, string LastName, string Postion, string? Company = null);
+namespace ABM.Paie.Formation.Features.Trainings;
 
 public sealed class TrainingModel
 {
@@ -34,5 +34,5 @@ public sealed class TrainingModel
     public IEnumerable<string> Objectives { get; init; } = [];
     public IEnumerable<string> FollowUp { get; init; } = [];
     public IEnumerable<Part> Program { get; init; } = [];
-    public Sponsor? Sponsor { get; init; }
+    public SponsorModel? Sponsor { get; init; }
 }

@@ -2,7 +2,6 @@
 @using ABM.Paie.Enumerations
 @using ABM.Paie.Helpers
 @using ABM.Paie.Models
-@using ABM.Paie.Pages
 @using ABM.Paie.Resources
 
 @{
@@ -25,7 +24,7 @@
         UriHelper.Get(Section.Handicap),
         "Référente handicap",
         css: "danger bold");
-    var indicateursSection = new Link(UriHelper.Get(Section.Indicateurs), "Les indicateurs formation");
+    var indicateursSection = new Link(UriHelper.Get(Section.Indicateurs), "Les indicateurs de formation");
     var valeursSection = new Link(UriHelper.Get(Section.Valeurs), "Mes valeurs");
 
     var experiencePage = new Link(UriHelper.Get(Constants.Experience), "Expérience");

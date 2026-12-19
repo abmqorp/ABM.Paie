@@ -212,18 +212,13 @@ public static class TrainingResource
         ],
         Sponsor = new(
             [
-                "« Ayant été formés par Marine MARQUIS lorsqu'elle était en charge de la formation chez Silae et satisfait, c'est tout naturellement "
-                    + "que nous avons fait appel à ses services lorsqu'elle a créé sa structure.",
-                "Et nous ne regrettons pas. À l'écoute des besoins et du public, consciencieuse, pédagogue, que ce soit sur des programmes de base "
-                    + "ou des formations personnalisées à la carte, nous avons toujours été enchantés de cette collaboration avec une efficacité "
-                    + "et des résultats particulièrement bons.",
+                "« À l'écoute des besoins et du public, consciencieuse, pédagogue [...].",
                 "Je recommande sans réserve. »",
             ],
             new(2025, 12, 22),
             "Laurent",
             "Fenech",
-            "Associé-fondateur et dirigeant",
-            "Aix@compta – Audit & Conseil"
+            "Expert-comptable"
         ),
     };
 

@@ -71,19 +71,13 @@ li {
   }
 }
 
+.training__card {
+  & .abm__sponsor {
+    width: stretch;
+  }
+}
+
 .training__card__title {
   font: bold 2rem 'Cabin Sketch Regular';
   padding: 0.5rem;
-}
-
-.training__card__sponsor {
-  --filled--color: var(--gray-light);
-  background: var(--filled--color);
-  color: var(--gray-dark);
-  & .training__card__sponsor__info .common__paragraph {
-    color: var(--primary-dark);
-    &:not(:last-child){
-      font-weight: bold;
-    }
-  }
 }

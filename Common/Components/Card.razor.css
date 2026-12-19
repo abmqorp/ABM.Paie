@@ -20,9 +20,9 @@
 
 .common__card > div {
   width: inherit;
-  min-height: 10rem;
   max-height: 12rem;
   overflow: hidden;
+  margin-bottom: 0.5rem;
 }
 
 .common__card.xl > div {
@@ -40,9 +40,13 @@
 }
 
 .common__card {
+  & .common__operation {
+    margin-top: 0.25rem;
+  }
+}
+
+.common__card {
   & .common__paragraph {
-    margin-top: 0.5rem;
-    margin-bottom: 0.25rem;
     margin-inline: 0.5rem;
   }
 }

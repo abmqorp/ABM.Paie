@@ -1,0 +1,51 @@
+.abm__satisfaction, .abm__satisfaction__null {
+  & > .common__paragraph:first-child {
+    color: var(--primary-dark);
+  }
+}
+
+.abm__satisfaction__null {
+  width: fit-content;
+}
+
+.abm__satisfaction__content {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.satisfaction__template__header {
+  color: var(--primary-dark);
+}
+
+.satisfaction__template__details {
+  & .common__paragraph {
+    --filled--color: var(--gray-light);
+    background: var(--filled--color);
+    padding: 0.5rem;
+  }
+}
+
+.satisfaction__template__details {
+  & .common__paragraph.primary-dark {
+    color: var(--primary-dark);
+  }
+}
+
+ul {
+  padding: 0 0.5rem;
+}
+
+li {
+  padding: 0.25rem 1.5rem;
+  background-image: url("/logos/abm-paie/abm-paie_bold.svg");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 1rem;
+}
+
+.satisfaction__template__details h3 {
+  font-family: "Kaushan Script Regular";
+  font-weight: 100;
+  margin: 1.5rem 0 .5rem 0;
+}

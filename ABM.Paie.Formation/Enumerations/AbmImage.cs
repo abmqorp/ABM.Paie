@@ -16,6 +16,8 @@ public enum AbmImage
     Absences,
     [Description("certifications")]
     Certifications,
+    [Description("alassio")]
+    Alassio,
     [Description("facilae")]
     Facilae,
     [Description("prismatik")]

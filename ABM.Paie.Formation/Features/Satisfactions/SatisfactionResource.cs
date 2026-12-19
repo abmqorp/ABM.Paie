@@ -8,6 +8,8 @@ public static class SatisfactionResource
 {
     public static readonly ImmutableDictionary<int, Model?> Dictionary = ImmutableDictionary.CreateRange(new KeyValuePair<int, Model?>[]
     {
+        new(2028, null),
+        new(2027, null),
         new(2026, new(new(2026, 10, 31))
         {
             Details = [
@@ -45,5 +47,5 @@ public static class SatisfactionResource
     public static KeyValuePair<int, Model?> Last => GetAll().FirstOrDefault();
     public static KeyValuePair<int, Model?> Latest => GetAll().FirstOrDefault(s => s.Value is not null);
     public static IEnumerable<KeyValuePair<int, Model?>> Archive => GetAll().Skip(1);
-    private static IEnumerable<KeyValuePair<int, Model?>> GetAll() => Dictionary.OrderByDescending(s => s.Key);
+    private static IEnumerable<KeyValuePair<int, Model?>> GetAll() => Dictionary.Where(p => p.Key <= DateTime.Today.Year).OrderByDescending(s => s.Key);
 }

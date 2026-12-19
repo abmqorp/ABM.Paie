@@ -8,6 +8,9 @@ public enum AbmUri
     [Description("accueil")]
     [Image(AbmImage.LogoThin)]
     Accueil,
+    [Description("commentaires")]
+    [Parent(AbmUri.Accueil)]
+    Commentaires,
     [Description("formations")]
     Formations,
     [Description("babmpaie")]
@@ -108,6 +111,9 @@ public enum AbmUri
     YouTube,
     [Description("partenariats")]
     Partenariats,
+    [Description("alassio")]
+    [Image(AbmImage.Alassio)]
+    Alassio,
     [Description("facilae")]
     [Image(AbmImage.Facilae)]
     Facilae,
