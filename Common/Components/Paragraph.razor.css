@@ -9,3 +9,6 @@
     margin-bottom: 0.5rem;
 }
 
+.common__paragraph:has(.common__operation) {
+  vertical-align: middle;
+}

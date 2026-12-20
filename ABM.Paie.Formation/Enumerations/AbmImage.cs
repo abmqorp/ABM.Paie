@@ -18,6 +18,8 @@ public enum AbmImage
     Certifications,
     [Description("alassio")]
     Alassio,
+    [Description("alassio-var")]
+    AlassioVar,
     [Description("facilae")]
     Facilae,
     [Description("prismatik")]

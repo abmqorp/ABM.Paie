@@ -8,19 +8,22 @@ public enum AbmUri
     [Description("accueil")]
     [Image(AbmImage.LogoThin)]
     Accueil,
-    [Description("commentaires")]
+    [Description("temoignages")]
     [Parent(AbmUri.Accueil)]
-    Commentaires,
+    Temoignages,
     [Description("formations")]
     Formations,
     [Description("babmpaie")]
     Babmpaie,
-    [Description("catalogue")]
+    [Description("formationsAbmPaie")]
     [Parent(AbmUri.Formations)]
-    Catalogue,
-    [Description("demande")]
+    FormationsAbmPaie,
+    [Description("formationsAlassio")]
     [Parent(AbmUri.Formations)]
-    Demande,
+    FormationsAlassio,
+    [Description("formationsSilae")]
+    [Parent(AbmUri.Formations)]
+    FormationsSilae,
     [Description("init-bases-mysilae")]
     InitBasesMySilae,
     [Description("int-parametrage-dsn-btp")]
@@ -29,6 +32,9 @@ public enum AbmUri
     PerfCpPrimesMnp,
     [Description("actualites")]
     Actualites,
+    [Description("maj")]
+    [Parent(AbmUri.Actualites)]
+    Maj,
     [Description("abmpaie")]
     Abmpaie,
     [Description("organigramme")]
@@ -65,6 +71,8 @@ public enum AbmUri
     FipaAttestation,
     [Description("ipfa-2027")]
     Ipfa2027,
+    [Description("handicap-activ-challenge")]
+    HandicapActivChallenge,
     [Description("handicap-activateur-dialogue-social")]
     HandicapActivateurDialogueSocial,
     [Description("handicap-aide-ast")]

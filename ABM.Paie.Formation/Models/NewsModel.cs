@@ -2,4 +2,4 @@
 
 namespace ABM.Paie.Formation.Models;
 
-public sealed record NewsModel(string Title, UriModel Uri, IEnumerable<string>? Descriptions = default);
+public sealed record NewsModel(string Title, UriModel Uri, string? Action = default, IEnumerable<string>? Descriptions = default);

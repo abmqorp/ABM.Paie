@@ -14,8 +14,7 @@
     var linkedin = new OperationModel(UriProvider.Get(AbmUri.LinkedIn), new(Class: "white filled"));
     var youtube = new OperationModel(UriProvider.Get(AbmUri.YouTube), new(Class: "white filled"));
 
-    var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, //AbmUri.Catalogue, 
-        AbmUri.Demande]);
+    var formations = GetMenu([AbmUri.Formations, AbmUri.Babmpaie, AbmUri.FormationsAbmPaie, AbmUri.FormationsAlassio, AbmUri.FormationsSilae]);
     var actualites = GetMenu([AbmUri.Actualites]);
     var headerAbmPaie = GetMenu([AbmUri.Abmpaie, AbmUri.Organigramme, AbmUri.Indicateurs, AbmUri.Valeurs, AbmUri.Qualiopi]);
     var experience = GetMenu([AbmUri.Experience, AbmUri.Cv, AbmUri.ChiffresSilae, AbmUri.RefAssistance, AbmUri.RefHandicap]);
@@ -85,8 +84,8 @@
                         <Image Class="inline mx-1" Model=UriProvider.Get(AbmImage.WhatsAppGlyph) />
                         +33 7 48 10 65 39
                     </Paragraph>
-                    <span class="linkedin"><Operation Model=linkedin /></span>
-                    <span class="youtube mx-2"><Operation Class=@nameof(youtube) Model=youtube /></span>
+                    <span class="linkedin"><Operation Class=nameof(linkedin) Model=linkedin /></span>
+                    <span class="youtube mx-2"><Operation Class=nameof(youtube) Model=youtube /></span>
                     
                 </DropDownMenu>
             </div>
@@ -94,7 +93,7 @@
     </div>
     
     <div id="version" class="primary float-right mx-3 my-2">
-        <Paragraph>version : @Configuration["version"]</Paragraph>
+        <Operation Model=@UriProvider.Get(AbmUri.Maj).ToBase(content: $"version : {Configuration["version"]}") />
     </div>
 </div>
 

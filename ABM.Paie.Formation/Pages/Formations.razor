@@ -8,7 +8,7 @@
 @using static Common.Graphics.Models.Property
 @inject IUriProvider UriProvider
 
-@* <Common.Components.Section Model=@UriProvider.Get(AbmUri.Catalogue) /> *@
+<Common.Components.Section Model=@UriProvider.Get(AbmUri.FormationsAbmPaie) />
 
 @{
     var top = new List<(string Text, Icon Icon, Color? Color)>()
@@ -366,7 +366,43 @@
     </p>
 </div> *@
 
-<Common.Components.Section Model=@UriProvider.Get(AbmUri.Demande) />
+<Common.Components.Section Model=UriProvider.Get(AbmUri.FormationsAlassio) />
+
+<Common.Components.Paragraph>
+    Toutes les demandes de formations Alassio se font avec votre contact privilégié Alassio ou via le site web de la société Alassio :
+</Common.Components.Paragraph>
+<Common.Components.Operation Class="alassio large" Model=@(UriProvider.Get(AbmUri.Alassio) with { Image = UriProvider.Get(AbmImage.AlassioVar) }) />
+
+<Common.Components.Paragraph>
+    <b>Prenez directement contact avec Alassio</b>
+    et je vous retrouverai avec plaisir pour une session de formation sur la solution paie Alassio.
+</Common.Components.Paragraph>
+
+<hr class="my-3" />
+
+<div class="mb-3 italic">
+    <Common.Components.Paragraph>
+        Alassio édite et commercialise, sous la marque « Alassio », un logiciel de gestion de la paie destiné aux cabinets d’expertise comptable 
+        et aux prestataires de paie. En sa qualité d’organisme de formation certifié, Alassio propose à ses clients des actions de formation 
+        à l’utilisation de ce logiciel, dont elle assure la conception, la commercialisation et la responsabilité pédagogique.
+    </Common.Components.Paragraph>
+    
+    <Common.Components.Paragraph>
+        Alassio peut être amené à confier, au cas par cas, la réalisation de certaines de ces actions de formation à des formateurs indépendants
+        disposant d’une expertise reconnue en paie et en droit social ainsi que d’une expérience de la formation d’adultes.
+    </Common.Components.Paragraph>
+</div>
+
+<div class="primary">
+    <Common.Components.Paragraph>
+        C'est sous la signature d'un contrat de prestation de services entre professionnels indépendants que je réalise des sessions de formation 
+        à l'utilisation du logiciel Alassio. 
+    </Common.Components.Paragraph>
+</div>
+
+
+
+<Common.Components.Section Model=UriProvider.Get(AbmUri.FormationsSilae) />
 
 <div class="wrap justify-evenly mb-5">
     <div>

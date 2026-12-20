@@ -1,5 +1,0 @@
-.demande__grid {
-  display: grid;
-  gap: 0.5rem;
-  grid-template-columns: auto auto;
-}

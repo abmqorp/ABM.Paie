@@ -66,7 +66,7 @@
 
 
 
-    <Section Model=UriProvider.Get(AbmUri.Commentaires) />
+    <Section Model=UriProvider.Get(AbmUri.Temoignages) />
 
     @{
         IEnumerable<SponsorModel> sponsors = [new(
@@ -103,23 +103,23 @@
         var actualites = News.Recaps.Take(5);
     }
 
-    <Carousel Class="mb-5" Templates=actualites Batch=3>
+    <Carousel Class="mb-5" Templates=actualites Interval=null Batch=3 HasLoop=false>
         <Card Class="xl mx-2">
             <Title>
                 <Paragraph Class="h2">
                     @context.LongDate
                 </Paragraph>
             </Title>
-            <Illustration>
+            <!--<Illustration>
                 <Image Model=context.Image />
-            </Illustration>
+            </Illustration>-->
             <Description>
-                <Paragraph Class="italic">
+                <Paragraph Class="italic my-auto">
                     @context.Title
                 </Paragraph>
             </Description>
             <Action>
-                <Operation Model=@UriProvider.Get(AbmUri.Actualites).ToDefaultOperation(context.Id, "primary") />
+                <Operation Model=@UriProvider.Get(AbmUri.Actualites).ToDefaultOperation(context.Id, activatorClass: "primary") />
             </Action>
         </Card>
     </Carousel>

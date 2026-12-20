@@ -330,6 +330,11 @@ a:hover, button:hover, a:focus, button:focus {
   color: var(--primary);
 }
 
+.primary-dark {
+  --color: var(--primary-dark);
+  color: var(--primary-dark);
+}
+
 .danger {
   --color: var(--danger);
   color: var(--danger);

@@ -10,14 +10,14 @@
 <div class=@_builder.Add("common__carousel")>
     @if (!_isDisabled)
     {
-        <button type="button" class="left" label="Suivant" @onclick=Previous>
+        <button type="button" class="left" label="Suivant" disabled=@(!HasLoop && Index == Min) @onclick=Previous>
             <Icon Content=@SvgIcon.ArrowBackIosNew />
         </button>
     }
-    @for (Position = 0; Position < Batch; Position++) @ChildContent(Templates.ElementAtOrDefault(GetIndex()))
+    @for (Position = -1; Position < Batch - 1; Position++) @ChildContent(Templates.ElementAtOrDefault(GetIndex()))
     @if (!_isDisabled)
     {
-        <button type="button" class="right" aria-label="Suivant" @onclick=Next>
+        <button type="button" class="right" aria-label="Suivant" disabled=@(!HasLoop && Index == Max) @onclick=Next>
                 <Icon Content=@SvgIcon.ArrowForwardIos />
         </button>
     }
@@ -32,9 +32,13 @@
     public TimeSpan? Interval { get; set; } = new(0, 0, 10);
     [Parameter]
     public int Batch { get; set; } = 1;
+    [Parameter]
+    public bool HasLoop { get; set; } = true;
 
     private int Index { get; set; } = 0;
     private int Position { get; set; } = 0;
+    private int Min => 0;
+    private int Max => _count - Batch;
 
     private Timer? _timer;
     private int _count;
